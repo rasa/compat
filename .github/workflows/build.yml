@@ -193,8 +193,12 @@ jobs:
 
       - name: make ${{ env.MAKE_CMD }}
         run: >-
-          ${sudo} 
+          ${sudo}
           env "PATH=${PATH}"
+          ACT="${ACT}"
+          COMPAT_DEBUG="${COMPAT_DEBUG}"
+          COMPAT_DEBUG_FS="${COMPAT_DEBUG_FS}"
+          UMASK="${UMASK}"
           make "${MAKE_CMD}" TEST_OPTS="${TEST_OPTS}"
 
       - if: env.ACT != 'true'
