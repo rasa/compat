@@ -10,9 +10,8 @@ import (
 	"log"
 	"strings"
 
-	"github.com/shirou/gopsutil/v4/disk"
-
 	"github.com/rasa/compat"
+	"github.com/shirou/gopsutil/v4/disk"
 )
 
 var osFeatureMap = map[OSFeature]string{}
