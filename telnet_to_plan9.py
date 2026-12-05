@@ -111,7 +111,7 @@ def read_for(seconds, _pending):
     while time.monotonic() < end:
         try:
             data = sock.recv(4096)
-        except socket.timeout:
+        except TimeoutError:
             continue
 
         if not data:

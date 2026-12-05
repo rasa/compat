@@ -8,13 +8,13 @@ name: test-dragonflybsd
     inputs:
       GOOPTS:
         type: string
-        default: ''
+        default: ""
   workflow_dispatch:
     inputs:
       GOOPTS:
         type: string
-        default: ''
-        description: 'Build/test options (eg: -tags fstat)'
+        default: ""
+        description: "Build/test options (eg: -tags fstat)"
 
 env:
   CODECOV_SLUG: ${{ github.repository }}
@@ -37,7 +37,7 @@ jobs:
 
       - uses: vmactions/dragonflybsd-vm@v1
         with:
-          envs: 'GOOS GOARCH GOOPTS CODECOV_SLUG CODECOV_TOKEN' # GITHUB_TOKEN'
+          envs: "GOOS GOARCH GOOPTS CODECOV_SLUG CODECOV_TOKEN" # GITHUB_TOKEN'
           usesh: true
           sync: scp
           prepare: |

@@ -14,8 +14,8 @@ env:
   GOOS: plan9
   GOARCH: amd64
   # See https://github.com/anyvm-org/anyvm/blob/main/.github/workflows/plan9.yml#L37
-  PLAN9_RELEASE: '11554' # works; '11952' failed
-  SSH_PORT: '10023'
+  PLAN9_RELEASE: "11554" # works; '11952' failed
+  SSH_PORT: "10023"
 
 jobs:
   test-plan9:

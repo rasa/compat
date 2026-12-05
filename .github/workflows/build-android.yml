@@ -12,26 +12,26 @@ name: build-android
       # Last checked 2026-05-24
       # checkov:skip=CKV_GHA_7: The build output cannot be affected by user parameters...
       ANDROID_SDK_URL:
-        default: 'https://dl.google.com/android/repository/commandlinetools-linux-15859902_latest.zip'
-        description: 'Android SDK URL'
+        default: "https://dl.google.com/android/repository/commandlinetools-linux-15859902_latest.zip"
+        description: "Android SDK URL"
         required: false
         type: string
       # See https://developer.android.com/ndk/downloads
       ANDROID_NDK_URL:
-        default: 'https://dl.google.com/android/repository/android-ndk-r29-linux.zip'
-        description: 'Android NDK URL'
+        default: "https://dl.google.com/android/repository/android-ndk-r29-linux.zip"
+        description: "Android NDK URL"
         required: false
         type: string
       # See https://developer.android.com/ndk/downloads
       NDK_VERSION:
-        default: '29.0.14206865'
-        description: 'Android NDK Version'
+        default: "29.0.14206865"
+        description: "Android NDK Version"
         required: false
         type: string
       # See https://apilevels.com/
       ABI_VERSION:
-        default: '21'
-        description: 'ABI Version (21-37)'
+        default: "21"
+        description: "ABI Version (21-37)"
         required: false
         type: string
 
@@ -50,9 +50,9 @@ env:
     }}
   NDK_VERSION: ${{ inputs.NDK_VERSION || '29.0.14206865' }}
   ABI_VERSION: ${{ inputs.ABI_VERSION || '21' }}
-  ANDROID_SDK_ROOT: '/usr/local/android-sdk'
-  CGO_ENABLED: '1'
-  GOOS: 'android'
+  ANDROID_SDK_ROOT: "/usr/local/android-sdk"
+  CGO_ENABLED: "1"
+  GOOS: "android"
 
 jobs:
   build-android:
@@ -69,20 +69,20 @@ jobs:
           - arm64
           - arm
           - amd64
-          - '386'
+          - "386"
         include:
           - goarch: arm64
             android_arch: aarch64
-            abi_prefix: ''
+            abi_prefix: ""
           - goarch: arm
             android_arch: armv7a
-            abi_prefix: 'eabi'
+            abi_prefix: "eabi"
           - goarch: amd64
             android_arch: x86_64
-            abi_prefix: ''
-          - goarch: '386'
+            abi_prefix: ""
+          - goarch: "386"
             android_arch: i686
-            abi_prefix: ''
+            abi_prefix: ""
 
     steps:
       - uses: actions/checkout@v7

@@ -13,14 +13,14 @@ name: test-wasi
 
 env:
   # See https://github.com/webassembly/binaryen/releases
-  BINARYEN_VERSION: '133'
+  BINARYEN_VERSION: "133"
   GOOS: wasip1
   GOARCH: wasm
   GODEBUG: toolchaintrace=1
   GOTOOLCHAIN: local
   # https://github.com/bytecodealliance/wasmtime/releases
   # include leading 'v'
-  WASMTIME_VERSION: 'v50.0.1'
+  WASMTIME_VERSION: "v50.0.1"
 
 jobs:
   test-wasi: # act fails if tag ends with a '1', so we aren't using test-wasip1
@@ -34,14 +34,14 @@ jobs:
       # Go version from go.mod. See usage in the actions/setup-go step.
       matrix:
         go-version:
-          - big: '1.27.x'
-            tiny: '0.44.0'
-          - big: '1.26.x'
-            tiny: '0.41.1'
-          - big: '1.25.x'
-            tiny: '0.39.0'
-          - big: '1.24.0'
-            tiny: '0.38.0'
+          - big: "1.27.x"
+            tiny: "0.44.0"
+          - big: "1.26.x"
+            tiny: "0.41.1"
+          - big: "1.25.x"
+            tiny: "0.39.0"
+          - big: "1.24.0"
+            tiny: "0.38.0"
           # - big: '1.23.11'
           #   tiny: '0.36.0'
         # FIXME: TinyGo needs to be manually bumped; it doesn't immediately

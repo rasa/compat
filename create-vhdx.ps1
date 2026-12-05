@@ -13,7 +13,7 @@ param (
 )
 
 $ProgressPreference = 'SilentlyContinue'
-$Size       = $Size.ToUpper()
+$Size = $Size.ToUpper()
 $FileSystem = $FileSystem.ToUpper()
 
 Add-Type -AssemblyName System.Numerics
@@ -25,19 +25,19 @@ function Convert-ToBase36 {
     $result = ""
     while ($Value -gt 0) {
         $result = $chars[$Value % 36] + $result
-        $Value  = [System.Numerics.BigInteger]::Divide($Value, 36)
+        $Value = [System.Numerics.BigInteger]::Divide($Value, 36)
     }
     return $result
 }
 
-function Convert-ToBytes {
+function Convert-ToByte {
     param([Parameter(Mandatory)][string]$Value)
     if ($Value -as [UInt64]) { return [UInt64]$Value }
     switch -regex ($Value.ToUpperInvariant()) {
         '^(\d+)MB$' { return [UInt64]$Matches[1] * 1MB }
         '^(\d+)GB$' { return [UInt64]$Matches[1] * 1GB }
         '^(\d+)TB$' { return [UInt64]$Matches[1] * 1TB }
-        default     { throw "Unsupported size format: $Value" }
+        default { throw "Unsupported size format: $Value" }
     }
 }
 
@@ -58,7 +58,8 @@ if (-not $DriveLetter) {
         Write-Error "No available drive letters found (Z..D all in use)"
         exit 1
     }
-} else {
+}
+else {
     $DriveLetter = $DriveLetter.ToUpper()
     if ($usedLetters -contains $DriveLetter) {
         Write-Error "Drive letter $DriveLetter is already in use"
@@ -71,7 +72,7 @@ $sizeBytes = Convert-ToBytes $Size
 
 # Generate random base36 suffix
 $rand36 = (Convert-ToBase36 (Get-Random -Minimum 0 -Maximum (
-    [System.Numerics.BigInteger]::Pow(36,8)))).PadLeft(8,'0')
+            [System.Numerics.BigInteger]::Pow(36, 8)))).PadLeft(8, '0')
 
 # Temp VHD path
 $vhdfile = "$env:TEMP\~compat_${DriveLetter}_${FileSystem}_${Size}_${rand36}.vhdx"
@@ -89,7 +90,7 @@ if (-not $disk) {
 }
 
 # Decide partition style
-$partitionStyle = if ($FileSystem -in @("exFAT","NTFS","ReFS")) { "GPT" } else { "MBR" }
+$partitionStyle = if ($FileSystem -in @("exFAT", "NTFS", "ReFS")) { "GPT" } else { "MBR" }
 
 Write-Output "Initializing disk $($disk.Number) as $partitionStyle with drive letter $DriveLetter"
 

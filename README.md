@@ -66,19 +66,19 @@ Applications such as backup tools, synchronization engines, file indexes, and
 duplicate detectors often need additional information that otherwise requires
 different code for each operating system.
 
-| Capability | Go standard library | `compat` |
-|---|:---:|:---:|
-| Basic name, size, mode, and modification time | Yes | Yes |
-| Access time | Platform-specific | Portable API where supported |
-| Birth or creation time | Platform-specific | Portable API where supported |
-| Metadata-change time | Platform-specific | Portable API where supported |
-| Hard-link count | Platform-specific | Portable API where supported |
-| User and group IDs | Platform-specific | Portable API |
-| User and group names | No unified API | Portable API |
-| File and partition identity | Platform-specific | Portable API |
-| Windows SID-to-POSIX ID mapping | No | Yes |
-| Atomic file replacement | No unified API | Yes, where supported |
-| Filesystem capability checks | Limited | Yes |
+| Capability                                    | Go standard library |           `compat`           |
+|-----------------------------------------------|:-------------------:|:----------------------------:|
+| Basic name, size, mode, and modification time |         Yes         |             Yes              |
+| Access time                                   |  Platform-specific  | Portable API where supported |
+| Birth or creation time                        |  Platform-specific  | Portable API where supported |
+| Metadata-change time                          |  Platform-specific  | Portable API where supported |
+| Hard-link count                               |  Platform-specific  | Portable API where supported |
+| User and group IDs                            |  Platform-specific  |         Portable API         |
+| User and group names                          |   No unified API    |         Portable API         |
+| File and partition identity                   |  Platform-specific  |         Portable API         |
+| Windows SID-to-POSIX ID mapping               |         No          |             Yes              |
+| Atomic file replacement                       |   No unified API    |     Yes, where supported     |
+| Filesystem capability checks                  |       Limited       |             Yes              |
 
 `compat` does not replace the standard library for ordinary file access. Use
 `os`, `io`, `io/fs`, and `path/filepath` when their APIs already provide
@@ -115,41 +115,41 @@ Documentation for the public API is available on
 package main
 
 import (
-	"fmt"
-	"log"
+ "fmt"
+ "log"
 
-	"github.com/rasa/compat"
+ "github.com/rasa/compat"
 )
 
 func main() {
-	info, err := compat.Stat("example.txt")
-	if err != nil {
-		log.Fatal(err)
-	}
+ info, err := compat.Stat("example.txt")
+ if err != nil {
+  log.Fatal(err)
+ }
 
-	fmt.Printf("Name:     %s\n", info.Name())
-	fmt.Printf("Size:     %d bytes\n", info.Size())
-	fmt.Printf("Mode:     0o%o (%v)\n", info.Mode(), info.Mode())
-	fmt.Printf("Modified: %s\n", info.ModTime())
-	fmt.Printf("Accessed: %s\n", info.ATime())
+ fmt.Printf("Name:     %s\n", info.Name())
+ fmt.Printf("Size:     %d bytes\n", info.Size())
+ fmt.Printf("Mode:     0o%o (%v)\n", info.Mode(), info.Mode())
+ fmt.Printf("Modified: %s\n", info.ModTime())
+ fmt.Printf("Accessed: %s\n", info.ATime())
 
-	if compat.SupportsBTime() {
-		fmt.Printf("Created:  %s\n", info.BTime())
-	}
+ if compat.SupportsBTime() {
+  fmt.Printf("Created:  %s\n", info.BTime())
+ }
 
-	if compat.SupportsCTime() {
-		fmt.Printf("Changed:  %s\n", info.CTime())
-	}
+ if compat.SupportsCTime() {
+  fmt.Printf("Changed:  %s\n", info.CTime())
+ }
 
-	fmt.Printf("Owner:    %s (%d)\n", info.User(), info.UID())
-	fmt.Printf("Group:    %s (%d)\n", info.Group(), info.GID())
-	fmt.Printf("Links:    %d\n", info.Links())
-	fmt.Printf("File ID:  %d:%d\n", info.PartitionID(), info.FileID())
+ fmt.Printf("Owner:    %s (%d)\n", info.User(), info.UID())
+ fmt.Printf("Group:    %s (%d)\n", info.Group(), info.GID())
+ fmt.Printf("Links:    %d\n", info.Links())
+ fmt.Printf("File ID:  %d:%d\n", info.PartitionID(), info.FileID())
 
-	// Some extended values may require an additional system call.
-	if err := info.Error(); err != nil {
-		log.Printf("some extended metadata could not be read: %v", err)
-	}
+ // Some extended values may require an additional system call.
+ if err := info.Error(); err != nil {
+  log.Printf("some extended metadata could not be read: %v", err)
+ }
 }
 ```
 
@@ -162,23 +162,23 @@ describe the symbolic link itself.
 package main
 
 import (
-	"log"
+ "log"
 
-	"github.com/rasa/compat"
+ "github.com/rasa/compat"
 )
 
 func main() {
-	data := []byte("configuration data\n")
+ data := []byte("configuration data\n")
 
-	err := compat.WriteFile(
-		"config.txt",
-		data,
-		0o600,
-		compat.WithAtomicity(true), // optional
-	)
-	if err != nil {
-		log.Fatal(err)
-	}
+ err := compat.WriteFile(
+  "config.txt",
+  data,
+  0o600,
+  compat.WithAtomicity(true), // optional
+ )
+ if err != nil {
+  log.Fatal(err)
+ }
 }
 ```
 
@@ -208,35 +208,35 @@ two paths refer to the same underlying file:
 package main
 
 import (
-	"fmt"
-	"log"
+ "fmt"
+ "log"
 
-	"github.com/rasa/compat"
+ "github.com/rasa/compat"
 )
 
 func main() {
-	first, err := compat.Stat("first.txt")
-	if err != nil {
-		log.Fatal(err)
-	}
-	second, err := compat.Stat("second.txt")
-	if err != nil {
-		log.Fatal(err)
-	}
-	fmt.Printf("same file:      %v\n", compat.SameFile(first, second))
-	fmt.Printf("same partition: %v\n", compat.SamePartition(first, second))
+ first, err := compat.Stat("first.txt")
+ if err != nil {
+  log.Fatal(err)
+ }
+ second, err := compat.Stat("second.txt")
+ if err != nil {
+  log.Fatal(err)
+ }
+ fmt.Printf("same file:      %v\n", compat.SameFile(first, second))
+ fmt.Printf("same partition: %v\n", compat.SamePartition(first, second))
 
-	// or alternatively:
-	same1, err := compat.SameFiles("first.txt", "second.txt")
-	if err != nil {
-		log.Fatal(err)
-	}
-	same2, err := compat.SamePartitions("first.txt", "second.txt")
-	if err != nil {
-		log.Fatal(err)
-	}
-	fmt.Printf("same file:      %v\n", same1)
-	fmt.Printf("same partition: %v\n", same2)
+ // or alternatively:
+ same1, err := compat.SameFiles("first.txt", "second.txt")
+ if err != nil {
+  log.Fatal(err)
+ }
+ same2, err := compat.SamePartitions("first.txt", "second.txt")
+ if err != nil {
+  log.Fatal(err)
+ }
+ fmt.Printf("same file:      %v\n", same1)
+ fmt.Printf("same partition: %v\n", same2)
 }
 ```
 
@@ -244,24 +244,24 @@ func main() {
 
 ### Metadata and identity
 
-| Function or type | Purpose |
-|---|---|
-| `FileInfo` | Extends `os.FileInfo` with portable metadata and identity methods |
-| `Fstat` | Returns extended information for an open file where supported |
-| `Lstat` | Returns extended information about a path without following its final symbolic link |
-| `PartitionType` | Reports the underlying filesystem or partition type |
-| `SameFile` | Reports whether two `compat.FileInfo` values describe the same file |
-| `SamePartition` | Reports whether two files reside on the same partition |
-| `Stat` | Returns extended information for a path and follows symbolic links |
-| `SupportsATime` | Reports operating-system support for access time |
-| `SupportsATimeSetting` | Reports support for setting access time |
-| `SupportsBTime` | Reports operating-system support for birth time |
-| `SupportsCTime` | Reports operating-system support for metadata-change time |
-| `SupportsFstat` | Reports support for `Fstat` |
-| `SupportsLinks` | Reports support for hard-link counts |
-| `SupportsSymlinks` | Reports operating-system support for symbolic links |
-| `SupportsUmask` | Reports support for `Umask` |
-| `UserIDSource` | Describes how user IDs are represented on the current platform |
+| Function or type       | Purpose                                                                             |
+|------------------------|-------------------------------------------------------------------------------------|
+| `FileInfo`             | Extends `os.FileInfo` with portable metadata and identity methods                   |
+| `Fstat`                | Returns extended information for an open file where supported                       |
+| `Lstat`                | Returns extended information about a path without following its final symbolic link |
+| `PartitionType`        | Reports the underlying filesystem or partition type                                 |
+| `SameFile`             | Reports whether two `compat.FileInfo` values describe the same file                 |
+| `SamePartition`        | Reports whether two files reside on the same partition                              |
+| `Stat`                 | Returns extended information for a path and follows symbolic links                  |
+| `SupportsATime`        | Reports operating-system support for access time                                    |
+| `SupportsATimeSetting` | Reports support for setting access time                                             |
+| `SupportsBTime`        | Reports operating-system support for birth time                                     |
+| `SupportsCTime`        | Reports operating-system support for metadata-change time                           |
+| `SupportsFstat`        | Reports support for `Fstat`                                                         |
+| `SupportsLinks`        | Reports support for hard-link counts                                                |
+| `SupportsSymlinks`     | Reports operating-system support for symbolic links                                 |
+| `SupportsUmask`        | Reports support for `Umask`                                                         |
+| `UserIDSource`         | Describes how user IDs are represented on the current platform                      |
 
 ### File operations
 
@@ -283,20 +283,20 @@ including:
 
 Several operations accept functional options:
 
-| Option | Purpose | Used by |
-|---|---|---|
-| `WithAtomicity` | Requests atomic file creation or replacement (other than Plan 9) | `WriteFile`, `WriteReader` |
-| `WithDefaultFileMode` | Changes the default mode used when no explicit mode is supplied | `Create`, `CreateTemp`, `Open`, `OpenFile`, `WriteFile`, `WriteReader` |
-| `WithDeleteOnClose` | Deletes file when closed | `Create`, `CreateTemp`, `Open`, `OpenFile` |
-| `WithFileMode` | Sets the requested file mode | `Create`, `CreateTemp`, `MkdirTemp`, `Open`, `OpenFile`, `WriteFile`, `WriteReader` |
-| `WithKeepFileMode` | Preserves the mode of an existing destination | `WriteFile`, `WriteReader` |
-| `WithOpenFlags` | Adds file-open flags | `Create`, `CreateTemp`, `Open`, `OpenFile` |
+| Option                | Purpose                                                          | Used by                                                                             |
+|-----------------------|------------------------------------------------------------------|-------------------------------------------------------------------------------------|
+| `WithAtomicity`       | Requests atomic file creation or replacement (other than Plan 9) | `WriteFile`, `WriteReader`                                                          |
+| `WithDefaultFileMode` | Changes the default mode used when no explicit mode is supplied  | `Create`, `CreateTemp`, `Open`, `OpenFile`, `WriteFile`, `WriteReader`              |
+| `WithDeleteOnClose`   | Deletes file when closed                                         | `Create`, `CreateTemp`, `Open`, `OpenFile`                                          |
+| `WithFileMode`        | Sets the requested file mode                                     | `Create`, `CreateTemp`, `MkdirTemp`, `Open`, `OpenFile`, `WriteFile`, `WriteReader` |
+| `WithKeepFileMode`    | Preserves the mode of an existing destination                    | `WriteFile`, `WriteReader`                                                          |
+| `WithOpenFlags`       | Adds file-open flags                                             | `Create`, `CreateTemp`, `Open`, `OpenFile`                                          |
 | **System specific** | |
 | `WithNonAtomicReplace` | Allows a non-atomic replacement where atomic replacement is unavailable (Plan 9 only) | `WriteFile`, `WriteReader` |
 | `WithReadOnlyMode` | Controls Windows read-only attribute handling (Windows only) | `Chmod`, `Create`, `CreateTemp`, `Fchmod`, `Open`, `OpenFile`, `WriteFile`, `WriteReader` |
 | `WithRetryTimeout` | Retries selected operations for a bounded period (Windows/macOS only) | `Rename`, `Remove`, `RemoveAll` |
 | `WithSetSymlinkOwner` | Requests ownership adjustment for symbolic links  (Windows only) | `Symlink` |
-| `WithSkipACLs` |  Skips setting ACLs (Windows only) | `Chmod`, `Fchmod` |
+| `WithSkipACLs` | Skips setting ACLs (Windows only) | `Chmod`, `Fchmod` |
 
 An option may apply only to the operations documented for it. Options that
 control OS-specific behavior are ignored on other operating systems.
@@ -338,23 +338,23 @@ breaking changes before upgrading between releases.
 `Stat`, `Fstat`, and `Lstat` return a `FileInfo` value. Support for extended metadata
 depends on both the operating system and the underlying filesystem.
 
-| OS           | PartitionID()/ <br/>FileID()* | Links()* | ATime()*<br/>(last<br/>*A*ccessed) | BTime()*<br/>(*B*irthed/<br/>created) | CTime()*<br/>(metadata<br/>last *C*hanged) | UID()/GID() |
-|--------------|--------|--------|------|--------|------|-------|
-| AIX          | ✅     | ✅    | ✅   | ❌    | ✅   | ✅   |
-| Android      | ✅     | ✅§   | ✅   | ❌    | ✅   | ✅   |
-| Dragonfly    | ✅     | ✅    | ✅   | ✖️    | ✅   | ✅   |
-| FreeBSD      | ✅     | ✅    | ✅   | ✅    | ✅   | ✅   |
-| Illumos      | ✅     | ✅    | ✅   | ✖️    | ✅   | ✅   |
-| iOS          | ✅     | ✅    | ✅   | ✅    | ✅   | ✅   |
-| Js/<br/>WASM | ✅     | ✅    | ✅   | ❌    | ✅   | ✅   |
-| Linux        | ✅     | ✅    | ✅   | ✅    | ✅   | ✅   |
-| macOS        | ✅     | ✅    | ✅   | ✅    | ✅   | ✅   |
-| NetBSD       | ✅     | ✅    | ✅   | ✅    | ✅   | ✅   |
-| OpenBSD      | ✅     | ✅    | ✅   | ✖️    | ✅   | ✅   |
-| Plan9        | ✅     | ❌    | ✅   | ❌    | ❌   | ☑️‖  |
-| Solaris      | ✅     | ✅    | ✅   | ✖️    | ✅   | ✅   |
-| Wasip1/<br/>WASM | ✅ | ✅    | ✅†  | ❌    | ✅   | ✅   |
-| Windows      | ✅     | ✅    | ✅   | ✅    | ✅   | ✅‡  |
+| OS               | PartitionID()/ <br/>FileID()* | Links()* | ATime()*<br/>(last<br/>*A*ccessed) | BTime()*<br/>(*B*irthed/<br/>created) | CTime()*<br/>(metadata<br/>last *C*hanged) | UID()/GID() |
+|------------------|-------------------------------|----------|------------------------------------|---------------------------------------|--------------------------------------------|-------------|
+| AIX              | ✅                             | ✅        | ✅                                  | ❌                                     | ✅                                          | ✅           |
+| Android          | ✅                             | ✅§       | ✅                                  | ❌                                     | ✅                                          | ✅           |
+| Dragonfly        | ✅                             | ✅        | ✅                                  | ✖️                                    | ✅                                          | ✅           |
+| FreeBSD          | ✅                             | ✅        | ✅                                  | ✅                                     | ✅                                          | ✅           |
+| Illumos          | ✅                             | ✅        | ✅                                  | ✖️                                    | ✅                                          | ✅           |
+| iOS              | ✅                             | ✅        | ✅                                  | ✅                                     | ✅                                          | ✅           |
+| Js/<br/>WASM     | ✅                             | ✅        | ✅                                  | ❌                                     | ✅                                          | ✅           |
+| Linux            | ✅                             | ✅        | ✅                                  | ✅                                     | ✅                                          | ✅           |
+| macOS            | ✅                             | ✅        | ✅                                  | ✅                                     | ✅                                          | ✅           |
+| NetBSD           | ✅                             | ✅        | ✅                                  | ✅                                     | ✅                                          | ✅           |
+| OpenBSD          | ✅                             | ✅        | ✅                                  | ✖️                                    | ✅                                          | ✅           |
+| Plan9            | ✅                             | ❌        | ✅                                  | ❌                                     | ❌                                          | ☑️‖         |
+| Solaris          | ✅                             | ✅        | ✅                                  | ✖️                                    | ✅                                          | ✅           |
+| Wasip1/<br/>WASM | ✅                             | ✅        | ✅†                                 | ❌                                     | ✅                                          | ✅           |
+| Windows          | ✅                             | ✅        | ✅                                  | ✅                                     | ✅                                          | ✅‡          |
 <!--           | PartID+ | Links | ATime | BTime | CTime | UID+ | -->
 
 **Key**
@@ -374,23 +374,23 @@ for Windows.<br/>
 
 ### Other operations
 
-| OS           | Chmod()* | Fstat() | Nice()/<br/>Renice() | PartitionType() | Symlink() | Umask() |
-|--------------|----------|----------|--------|------|-------|------|
-| AIX          | ✅       | ☑️‖     | ✅    | ✅*  | ✅   | ✅   |
-| Android      | ✅       | ✅      | ✅    | ✅   | ✅   | ✅   |
-| Dragonfly    | ✅       | ☑️‖     | ✅    | ✅   | ✅   | ✅   |
-| FreeBSD      | ✅       | ✅      | ✅    | ✅‡  | ✅   | ✅   |
-| Illumos      | ✅       | ☑️‖     | ✅    | ✅   | ✅   | ✅   |
-| iOS          | ✅     | ✅      | ❌¶   | ✅   | ✅   | ✅ |
-| Js/<br/>WASM | ❌       | ☑️‖     | ❌¶   | ✅   | ❌   | ❌† |
-| Linux        | ✅       | ✅      | ✅    | ✅   | ✅   | ✅   |
-| macOS        | ✅       | ✅      | ✅    | ✅   | ✅   | ✅   |
-| NetBSD       | ✅       | ☑️‖     | ✅    | ✅‡  | ✅   | ✅   |
-| OpenBSD      | ✅       | ☑️‖     | ✅    | ✅‡  | ✅   | ✅   |
-| Plan9        | ✅       | ☑️‖     | ✅    | ✅   | ❌   | ❌   |
-| Solaris      | ✅       | ☑️‖     | ✅    | ✅   | ✅   | ✅   |
-| Wasip1/<br/>WASM | ❌   | ☑️‖     | ❌¶    | ✅   | ❌   | ❌† |
-| Windows      | ✅       | ✅      | ✅    | ✅   | ✅   | ✅§  |
+| OS               | Chmod()* | Fstat() | Nice()/<br/>Renice() | PartitionType() | Symlink() | Umask() |
+|------------------|----------|---------|----------------------|-----------------|-----------|---------|
+| AIX              | ✅        | ☑️‖     | ✅                    | ✅*              | ✅         | ✅       |
+| Android          | ✅        | ✅       | ✅                    | ✅               | ✅         | ✅       |
+| Dragonfly        | ✅        | ☑️‖     | ✅                    | ✅               | ✅         | ✅       |
+| FreeBSD          | ✅        | ✅       | ✅                    | ✅‡              | ✅         | ✅       |
+| Illumos          | ✅        | ☑️‖     | ✅                    | ✅               | ✅         | ✅       |
+| iOS              | ✅        | ✅       | ❌¶                   | ✅               | ✅         | ✅       |
+| Js/<br/>WASM     | ❌        | ☑️‖     | ❌¶                   | ✅               | ❌         | ❌†      |
+| Linux            | ✅        | ✅       | ✅                    | ✅               | ✅         | ✅       |
+| macOS            | ✅        | ✅       | ✅                    | ✅               | ✅         | ✅       |
+| NetBSD           | ✅        | ☑️‖     | ✅                    | ✅‡              | ✅         | ✅       |
+| OpenBSD          | ✅        | ☑️‖     | ✅                    | ✅‡              | ✅         | ✅       |
+| Plan9            | ✅        | ☑️‖     | ✅                    | ✅               | ❌         | ❌       |
+| Solaris          | ✅        | ☑️‖     | ✅                    | ✅               | ✅         | ✅       |
+| Wasip1/<br/>WASM | ❌        | ☑️‖     | ❌¶                   | ✅               | ❌         | ❌†      |
+| Windows          | ✅        | ✅       | ✅                    | ✅               | ✅         | ✅§      |
 <!--           | Chmod    | Fstat   | Nice  | Part | Symln | Umask | -->
 
 **Key**
@@ -473,11 +473,11 @@ Sets the path used to mount test filesystems.
 
 Defaults:
 
-| OS | Path |
-|---|---|
-| Linux | `/mnt/` |
-| macOS | `/Volumes/` |
-| Windows | `Z:\` |
+| OS      | Path        |
+|---------|-------------|
+| Linux   | `/mnt/`     |
+| macOS   | `/Volumes/` |
+| Windows | `Z:\`       |
 
 #### `COMPAT_DEBUG_FS_SIZE`
 
@@ -488,36 +488,36 @@ Sets the size of the virtual test volume. The default is `2GB`.
 Sets a specific file-permission value to test. When unset, the suite tests all
 511 nonzero combinations of the user, group, and other permission bits.
 
-
 ## Comparing Stat Across Linux and Windows
-
 
 ```go
 package main
 
 import (
-	"log"
-	"os"
+ "log"
+ "os"
 
-	"github.com/rasa/compat"
+ "github.com/rasa/compat"
 )
 
 func main() {
-	hello := []byte("Hello World!")
-	err := compat.WriteFile("hello.txt", hello, 0o654)
-	if err != nil {
-		log.Fatal(err)
-	}
+ hello := []byte("Hello World!")
+ err := compat.WriteFile("hello.txt", hello, 0o654)
+ if err != nil {
+  log.Fatal(err)
+ }
 
-	fi, err := compat.Stat("hello.txt")
-	if err != nil {
-		log.Fatal(err)
-	}
+ fi, err := compat.Stat("hello.txt")
+ if err != nil {
+  log.Fatal(err)
+ }
 
-	print(fi.String())
+ print(fi.String())
 }
 ```
+
 On Linux, the above program prints:
+
 ```text
 Name:   hello.txt
 Size:   12
@@ -533,7 +533,9 @@ GID:    1000 (ross)                             // group ID
 PartID: 64512                                   // unique partition (device) ID
 FileID: 18756713                                // unique file ID on the partition
 ```
+
 On Windows, the program prints:
+
 ```text
 Name:   hello.txt
 Size:   12
@@ -549,7 +551,9 @@ GID:    197121 (domain\None)
 PartID: 8
 FileID: 844424931319952
 ```
+
 icacls shows:
+
 ```
 icacls hello.txt
 
@@ -557,7 +561,9 @@ hello.txt domain\ross:(R,W,D)
           domain\None:(RX)
           Everyone:(R)
 ```
+
 Powershell shows:
+
 ```
 powershell -command "Get-Acl hello.txt | Format-List"
 
@@ -571,7 +577,9 @@ Audit  :
 Sddl   : O:S-1-5-21-2970224322-3395479738-1485484954-1001G:S-1-5-21-2970224322-3395479738-1485484954-513D:P(A;;FR;;;WD)(A;;0x1200a9;;;S-1-5-21-2970224322-3395479738-1485484954-5
          19f;;;S-1-5-21-2970224322-3395479738-1485484954-1001)
 ```
+
 Cygwin's stat shows:
+
 ```
 $ stat hello.txt
   File: hello.txt
@@ -583,7 +591,9 @@ Modify: 2025-08-14 09:28:50.421493400 -0700
 Change: 2025-08-14 09:28:50.421493400 -0700
  Birth: 2025-08-14 09:28:50.420961400 -0700
 ```
+
 Git for Windows's stat shows:
+
 ```
 $ stat hello.txt
   File: hello.txt
@@ -602,20 +612,20 @@ Go applications commonly rely on focused packages that normalize one category
 of operating-system behavior. The following projects solve problems adjacent to,
 but generally separate from, portable file metadata.
 
-| Package | Capability | Purpose |
-|---|---|---|
-| [`99designs/keyring`](https://github.com/99designs/keyring) | Credential storage | Provides a common interface for macOS Keychain, Windows Credential Manager, Secret Service, KWallet, `pass`, KeyCtl, and other credential stores |
-| [`adrg/xdg`](https://github.com/adrg/xdg) | Application directories | Provides standard configuration, data, cache, state, runtime, and user-directory paths across Unix, Windows, macOS, and Plan 9 |
-| [`distatus/battery`](https://github.com/distatus/battery) | Battery and AC status | Reports battery capacity, charging state, and power information across supported operating systems |
-| [`ebitengine/purego`](https://github.com/ebitengine/purego) | Native-library interoperability | Calls functions in native shared libraries without requiring conventional Cgo wrappers |
-| [`fsnotify/fsnotify`](https://github.com/fsnotify/fsnotify) | Filesystem change notifications | Wraps facilities such as inotify, kqueue, `ReadDirectoryChangesW`, and FEN behind one event API |
-| [`gofrs/flock`](https://github.com/gofrs/flock) | File locking | Provides a portable file-locking interface over platform-specific locking mechanisms |
-| [`hymkor/trash-go`](https://github.com/hymkor/trash-go) | Move files to trash | Uses the Windows Recycle Bin and experimentally supports Freedesktop-style trash directories on non-Windows systems |
-| [`mattn/go-colorable`](https://github.com/mattn/go-colorable) | Portable colored output | Supports ANSI-colored output through Windows console handling and ordinary writers on other systems |
-| [`mattn/go-isatty`](https://github.com/mattn/go-isatty) | Terminal detection | Determines whether a file descriptor refers to a terminal or character device |
-| [`pkg/browser`](https://github.com/pkg/browser) | Open URLs and files | Opens URLs, files, or reader contents through the platform's browser facilities |
-| [`shirou/gopsutil`](https://github.com/shirou/gopsutil) | System and process information | Provides cross-platform CPU, memory, host, disk, network, and process information |
-| [`tklauser/numcpus`](https://github.com/tklauser/numcpus) | Available CPU count | Determines the number of CPUs available to the current process using platform-specific facilities |
+| Package                                                       | Capability                      | Purpose                                                                                                                                          |
+|---------------------------------------------------------------|---------------------------------|--------------------------------------------------------------------------------------------------------------------------------------------------|
+| [`99designs/keyring`](https://github.com/99designs/keyring)   | Credential storage              | Provides a common interface for macOS Keychain, Windows Credential Manager, Secret Service, KWallet, `pass`, KeyCtl, and other credential stores |
+| [`adrg/xdg`](https://github.com/adrg/xdg)                     | Application directories         | Provides standard configuration, data, cache, state, runtime, and user-directory paths across Unix, Windows, macOS, and Plan 9                   |
+| [`distatus/battery`](https://github.com/distatus/battery)     | Battery and AC status           | Reports battery capacity, charging state, and power information across supported operating systems                                               |
+| [`ebitengine/purego`](https://github.com/ebitengine/purego)   | Native-library interoperability | Calls functions in native shared libraries without requiring conventional Cgo wrappers                                                           |
+| [`fsnotify/fsnotify`](https://github.com/fsnotify/fsnotify)   | Filesystem change notifications | Wraps facilities such as inotify, kqueue, `ReadDirectoryChangesW`, and FEN behind one event API                                                  |
+| [`gofrs/flock`](https://github.com/gofrs/flock)               | File locking                    | Provides a portable file-locking interface over platform-specific locking mechanisms                                                             |
+| [`hymkor/trash-go`](https://github.com/hymkor/trash-go)       | Move files to trash             | Uses the Windows Recycle Bin and experimentally supports Freedesktop-style trash directories on non-Windows systems                              |
+| [`mattn/go-colorable`](https://github.com/mattn/go-colorable) | Portable colored output         | Supports ANSI-colored output through Windows console handling and ordinary writers on other systems                                              |
+| [`mattn/go-isatty`](https://github.com/mattn/go-isatty)       | Terminal detection              | Determines whether a file descriptor refers to a terminal or character device                                                                    |
+| [`pkg/browser`](https://github.com/pkg/browser)               | Open URLs and files             | Opens URLs, files, or reader contents through the platform's browser facilities                                                                  |
+| [`shirou/gopsutil`](https://github.com/shirou/gopsutil)       | System and process information  | Provides cross-platform CPU, memory, host, disk, network, and process information                                                                |
+| [`tklauser/numcpus`](https://github.com/tklauser/numcpus)     | Available CPU count             | Determines the number of CPUs available to the current process using platform-specific facilities                                                |
 
 ## Contributing
 

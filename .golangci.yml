@@ -20,7 +20,7 @@ formatters:
       - walk_test\.go$
       - golang
       - robustio
-      
+
 linters:
   settings:
     funlen:
@@ -109,6 +109,7 @@ linters:
     # Deprecated.
     - gomodguard # [deprecated]
     - wsl # [deprecated] Add or remove empty lines. [fast, auto-fix]
+
 
     # - arangolint # Opinionated best practices for arangodb client.
     # - asasalint # Check for pass []any as any in variadic func(...any).
@@ -210,4 +211,3 @@ linters:
     # - whitespace # Whitespace is a linter that checks for unnecessary newlines at the start and end of functions, if, for, etc. [fast, auto-fix]
     # - wsl_v5 # Add or remove empty lines. [auto-fix]
     # - zerologlint # Detects the wrong usage of `zerolog` that a user forgets to dispatch with `Send` or `Msg`.
-

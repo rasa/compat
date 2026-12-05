@@ -12,7 +12,8 @@ if ($DriveLetter -eq "") {
     # No drive letter provided -> dismount all matching VHDX files
     $pattern = "$env:TEMP\~compat_*.vhdx"
     $vhds = Get-ChildItem -Path $pattern -ErrorAction SilentlyContinue
-} else {
+}
+else {
     # Specific drive letter -> find matching VHD file by name OR by mount
     $pattern = "$env:TEMP\~compat_${DriveLetter}_*.vhdx"
     $vhds = Get-ChildItem -Path $pattern -ErrorAction SilentlyContinue
@@ -26,7 +27,8 @@ if ($DriveLetter -eq "") {
             if ($disk) {
                 $vhds = @($disk)
             }
-        } catch {
+        }
+        catch {
             Write-Output "No matching VHDX found for $pattern"
         }
     }
@@ -41,14 +43,16 @@ foreach ($vhd in $vhds) {
     try {
         Write-Output "Dismounting VHD: $($vhd.FullName)"
         Dismount-VHD -Path $vhd.FullName -ErrorAction Stop
-    } catch {
+    }
+    catch {
         Write-Warning "Failed to dismount $($vhd.FullName): $_"
     }
 
     try {
         Write-Output "Deleting VHD file: $($vhd.FullName)"
         Remove-Item -Path $vhd.FullName -Force -ErrorAction Stop
-    } catch {
+    }
+    catch {
         Write-Warning "Failed to delete $($vhd.FullName): $_"
     }
 }

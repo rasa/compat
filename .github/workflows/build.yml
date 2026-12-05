@@ -5,18 +5,18 @@ name: build
 
 "on":
   push:
-    branches: [ main ]
+    branches: [main]
     paths:
-      - '**.go'
-      - 'go.mod'
+      - "**.go"
+      - "go.mod"
       # - '.github/workflows/*'
       # - '.goreleaser.yml'
       # - 'Makefile'
   pull_request:
-    branches: [ main ]
+    branches: [main]
     paths:
-      - '**.go'
-      - 'go.mod'
+      - "**.go"
+      - "go.mod"
       # - '.github/workflows/*'
       # - '.goreleaser.yml'
   workflow_call:
@@ -28,7 +28,7 @@ name: build
         default: All
         type: string
       enabled:
-        default: 'yes'
+        default: "yes"
         type: string
       make_cmd:
         default: bldtest
@@ -37,10 +37,10 @@ name: build
         default: ubuntu-26.04
         type: string
       sudo:
-        default: 'yes'
+        default: "yes"
         type: string
       test_opts:
-        default: '-v'
+        default: "-v"
         type: string
     secrets:
       CODECOV_TOKEN:
@@ -49,25 +49,25 @@ name: build
   workflow_dispatch:
     inputs:
       compat_debug:
-        description: 'COMPAT_DEBUG environment variable'
+        description: "COMPAT_DEBUG environment variable"
         default: ACLS
         type: string
       compat_debug_fs:
-        description: 'COMPAT_DEBUG_FS environment variable'
+        description: "COMPAT_DEBUG_FS environment variable"
         default: All
         type: string
       enabled:
-        description: 'Run action'
-        default: 'yes'
+        description: "Run action"
+        default: "yes"
         type: choice
         options:
-          - 'yes'
+          - "yes"
       make_cmd:
-        description: 'Make command'
+        description: "Make command"
         default: bldtest
         type: string
       runner:
-        description: 'GitHub runner to use'
+        description: "GitHub runner to use"
         default: ubuntu-26.04
         type: choice
         options:
@@ -93,14 +93,14 @@ name: build
           - macos-14 # arm64
           - macos-14-large # amd64
       sudo:
-        description: 'Run tests under sudo'
+        description: "Run tests under sudo"
         type: choice
         options:
-          - 'yes'
-          - 'no'
+          - "yes"
+          - "no"
       test_opts:
-        description: 'Test options (eg: -v -run TestX -short -tags debug)'
-        default: '-v'
+        description: "Test options (eg: -v -run TestX -short -tags debug)"
+        default: "-v"
         type: string
 
 env:
@@ -146,7 +146,7 @@ jobs:
 
       - uses: actions/setup-go@v7
         with:
-          go-version-file : go.mod
+          go-version-file: go.mod
           check-latest: true
           cache: true
 
@@ -154,8 +154,8 @@ jobs:
 
       # is this really needed?
       # if [[ "${{ runner.os }}" == "Windows" ]]; then
-        # use 'env PATH=$PATH' prefix instead:
-        # --preserve-env=PATH,COMPAT_DEBUG,COMPAT_DEBUG_FS,TEST_OPTS
+      # use 'env PATH=$PATH' prefix instead:
+      # --preserve-env=PATH,COMPAT_DEBUG,COMPAT_DEBUG_FS,TEST_OPTS
 
       - name: Set environment variables
         run: |

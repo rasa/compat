@@ -8,13 +8,13 @@ name: test-solaris
     inputs:
       GOOPTS:
         type: string
-        default: ''
+        default: ""
         description: "Options to pass to go command"
   workflow_dispatch:
     inputs:
       GOOPTS:
         type: string
-        default: ''
+        default: ""
         description: "Options to pass to go command"
 
 env:
@@ -38,7 +38,7 @@ jobs:
 
       - uses: vmactions/solaris-vm@v1
         with:
-          envs: 'GOOS GOARCH GOOPTS CODECOV_SLUG CODECOV_TOKEN' # GITHUB_TOKEN'
+          envs: "GOOS GOARCH GOOPTS CODECOV_SLUG CODECOV_TOKEN" # GITHUB_TOKEN'
           usesh: true
           sync: scp
           prepare: |

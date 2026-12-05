@@ -1,10 +1,6 @@
 {
   "$schema": "https://json.schemastore.org/markdown-link-check.json",
-  "aliveStatusCodes": [
-    200,
-    206,
-    405
-  ],
+  "aliveStatusCodes": [200, 206, 405],
   "ignorePatterns": [
     {
       "pattern": "^https?://0+\\."

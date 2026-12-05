@@ -8,13 +8,13 @@ name: test-freebsd
     inputs:
       GOOPTS:
         type: string
-        default: ''
+        default: ""
   workflow_dispatch:
     inputs:
       GOOPTS:
         type: string
-        default: ''
-        description: 'Build/test options (eg: -tags fstat)'
+        default: ""
+        description: "Build/test options (eg: -tags fstat)"
 
 env:
   CODECOV_SLUG: ${{ github.repository }}
@@ -39,10 +39,10 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y rsync
-    
+
       - uses: vmactions/freebsd-vm@v1
         with:
-          envs: 'GOOS GOARCH GOOPTS CODECOV_SLUG CODECOV_TOKEN' # GITHUB_TOKEN'
+          envs: "GOOS GOARCH GOOPTS CODECOV_SLUG CODECOV_TOKEN" # GITHUB_TOKEN'
           prepare: |
             pkg update -f
             pkg install -y bash curl git gzip gtar jq

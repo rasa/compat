@@ -8,7 +8,7 @@ name: test-ios
   workflow_dispatch:
 
 env:
-  CGO_ENABLED: '1'
+  CGO_ENABLED: "1"
   GOOS: ios
   GOARCH: arm64
 
