@@ -118,7 +118,15 @@ func testMain(m *testing.M, fsToTest, nativeFSType, fsPath string) int { //nolin
 			mountPath = os.TempDir()
 		}
 
-		fmt.Printf("%d/%d: Testing on %v filesystem mounted on %v on %v/%v\n", n, testsToRun, fsName, mountPath, runtime.GOOS, runtime.GOARCH)
+		fmt.Printf(
+			"%d/%d: Testing on %v filesystem mounted on %v on %v/%v\n",
+			n,
+			testsToRun,
+			fsName,
+			mountPath,
+			runtime.GOOS,
+			runtime.GOARCH,
+		)
 
 		if fsTest.fsName == nativeFS {
 			code = m.Run()
