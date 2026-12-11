@@ -13,15 +13,13 @@ import (
 	"github.com/rasa/compat"
 )
 
-const mode = os.FileMode(0o654) // Something other than the default.
+const (
+	mode = os.FileMode(0o654) // Something other than the default.
+	name = "hello.txt"
+)
 
 func main() {
-	name := "hello.txt"
-
-	err := compat.WriteFile(name, []byte("Hello World"), mode)
-	if err != nil {
-		log.Fatal(err)
-	}
+	writeFile()
 
 	fi, err := compat.Stat(name)
 	if err != nil {
@@ -36,19 +34,20 @@ func main() {
 	sameFile()
 	sameFilel()
 	sameFiles()
+	writeFile()
 
-	_ = os.Remove(name)
+	// _ = os.Remove(name)
 }
 
 func samePartition() {
-	exe, _ := os.Executable()
+	writeFile()
 
-	fi1, err := compat.Stat(exe)
+	fi1, err := compat.Stat(name)
 	if err != nil {
 		log.Fatal(err)
 	}
 
-	fi2, err := compat.Stat(exe)
+	fi2, err := compat.Stat(name)
 	if err != nil {
 		log.Fatal(err)
 	}
@@ -61,10 +60,14 @@ func samePartitionl() {
 		return
 	}
 
-	exe, _ := os.Executable()
-	link := "link" + filepath.Ext(exe)
+	writeFile()
 
-	_ = compat.Link(exe, link)
+	link := "link" + filepath.Ext(name)
+
+	err := compat.Link(name, link)
+	if err != nil {
+		log.Fatal(err) //nolint:gocritic
+	}
 
 	defer os.Remove(link)
 
@@ -82,21 +85,21 @@ func samePartitionl() {
 }
 
 func samePartitions() {
-	exe, _ := os.Executable()
+	writeFile()
 
-	same, _ := compat.SamePartitions(exe, exe)
+	same, _ := compat.SamePartitions(name, name)
 	fmt.Printf("SamePartitions(): %v\n", same)
 }
 
 func sameFile() {
-	exe, _ := os.Executable()
+	writeFile()
 
-	fi1, err := compat.Stat(exe)
+	fi1, err := compat.Stat(name)
 	if err != nil {
 		log.Fatal(err)
 	}
 
-	fi2, err := compat.Stat(exe)
+	fi2, err := compat.Stat(name)
 	if err != nil {
 		log.Fatal(err)
 	}
@@ -109,10 +112,13 @@ func sameFilel() {
 		return
 	}
 
-	exe, _ := os.Executable()
-	link := "link" + filepath.Ext(exe)
+	writeFile()
+	link := "link" + filepath.Ext(name)
 
-	_ = compat.Link(exe, link)
+	err := compat.Link(name, link)
+	if err != nil {
+		log.Fatal(err)
+	}
 
 	defer os.Remove(link)
 
@@ -134,4 +140,11 @@ func sameFiles() {
 
 	same, _ := compat.SameFiles(exe, exe)
 	fmt.Printf("SameFiles(): %v\n", same)
+}
+
+func writeFile() {
+	err := compat.WriteFile(name, []byte("Hello World"), mode)
+	if err != nil {
+		log.Fatal(err)
+	}
 }

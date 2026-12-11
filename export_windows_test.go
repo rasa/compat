@@ -47,7 +47,7 @@ var EqualDomainSid = equalDomainSid
 
 var GetFileOwnerAndGroupSIDs = getFileOwnerAndGroupSIDs
 
-var GetPrimaryDomainSID = getPrimaryDomainSID
+var GetAccountDomainSID = getAccountDomainSID
 
 var GetRID = getRID
 

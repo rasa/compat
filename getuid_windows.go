@@ -46,12 +46,7 @@ func getuid() (int, error) {
 		return UnknownID, fmt.Errorf("failed to get token user: %w", err)
 	}
 
-	primaryDomainSID, err := getPrimaryDomainSID()
-	if err != nil {
-		return UnknownID, fmt.Errorf("failed to get primary domain SID: %w", err)
-	}
-
-	uid, err := sidToPOSIXID(tokenUser.User.Sid, primaryDomainSID)
+	uid, err := sidToPOSIXID(tokenUser.User.Sid, false)
 	if err != nil {
 		return UnknownID, fmt.Errorf("failed to convert SID to POSIX ID: %w", err)
 	}
@@ -88,17 +83,12 @@ func getgid() (int, error) {
 	}
 	defer token.Close()
 
-	primaryDomainSID, err := getPrimaryDomainSID()
-	if err != nil {
-		return UnknownID, fmt.Errorf("failed to get primary domain SID: %w", err)
-	}
-
 	groupSID, err := getPrimaryGroupSID(token)
 	if err != nil {
 		return UnknownID, fmt.Errorf("failed to get primary group SID: %w", err)
 	}
 
-	gid, err := sidToPOSIXID(groupSID, primaryDomainSID)
+	gid, err := sidToPOSIXID(groupSID, true)
 	if err != nil {
 		return UnknownID, fmt.Errorf("failed to convert SID to POSIX ID: %w", err)
 	}

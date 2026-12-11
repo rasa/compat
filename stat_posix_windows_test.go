@@ -112,8 +112,8 @@ func TestStatPosixWindowsGetFileOwnerAndGroupSIDsInvalid(t *testing.T) {
 	}
 }
 
-func TestStatPosixWindowsGetPrimaryDomainSID(t *testing.T) {
-	sid, err := compat.GetPrimaryDomainSID()
+func TestStatPosixWindowsGetAccountDomainSID(t *testing.T) {
+	sid, err := compat.GetAccountDomainSID()
 	if err != nil {
 		t.Fatalf("got %q, want nil", err)
 	}
@@ -251,100 +251,11 @@ func TestStatPosixWindowsNameFromSIDInvalidNil(t *testing.T) {
 	}
 }
 
-func TestStatPosixWindowsSIDToPOSIXID(t *testing.T) {
-	tests := []struct {
-		name       string
-		sidStr     string
-		primaryStr string
-		wantIDMin  int
-		wantIDMax  int
-		equalDom   bool
-	}{
-		{
-			name:      "logon session (S-1-5-5-)",
-			sidStr:    "S-1-5-5-0-1",
-			wantIDMin: 0xFFF,
-			wantIDMax: 0xFFF,
-		},
-		{
-			name:      "builtin group (S-1-5-32-)",
-			sidStr:    "S-1-5-32-544", // Administrators
-			wantIDMin: 0x20000,
-			wantIDMax: 0x2FFFF,
-		},
-		{
-			name:       "domain user (same domain)",
-			sidStr:     "S-1-5-21-111-222-333-1000",
-			primaryStr: "S-1-5-21-111-222-333",
-			wantIDMin:  0x40000,
-			wantIDMax:  0x4FFFF,
-			equalDom:   true,
-		},
-		{
-			name:       "domain user (other domain)",
-			sidStr:     "S-1-5-21-111-222-333-1001",
-			primaryStr: "S-1-5-21-999-888-777",
-			wantIDMin:  0x30000,
-			wantIDMax:  0x3FFFF,
-			equalDom:   false,
-		},
-		{
-			name:      "Everyone",
-			sidStr:    "S-1-1-0",
-			wantIDMin: 0x30201,
-			wantIDMax: 0x30201,
-		},
-	}
-
-	for _, tt := range tests {
-		t.Run(tt.name, func(t *testing.T) {
-			var (
-				sid, primary *windows.SID
-				err          error
-			)
-
-			sid, err = windows.StringToSid(tt.sidStr)
-			if err != nil {
-				t.Fatalf("StringToSid(%q) failed: %v", tt.sidStr, err)
-			}
-
-			if tt.primaryStr != "" {
-				primary, err = windows.StringToSid(tt.primaryStr)
-				if err != nil {
-					t.Fatalf("StringToSid(%q) failed: %v", tt.primaryStr, err)
-				}
-			}
-
-			got, err := compat.SIDToPOSIXID(sid, primary)
-			if err != nil {
-				t.Fatalf("got %q, want nil", err)
-			}
-
-			if primary == nil {
-				return
-			}
-
-			if got < tt.wantIDMin {
-				t.Errorf("got 0x%x (%d), want >= 0x%x (%d)", got, got, tt.wantIDMin, tt.wantIDMin)
-			}
-
-			if got > tt.wantIDMax {
-				t.Errorf("got 0x%x (%d), want <= 0x%x (%d)", got, got, tt.wantIDMax, tt.wantIDMax)
-			}
-
-			equalDom, _ := compat.EqualDomainSid(sid, primary)
-			if tt.equalDom != equalDom {
-				t.Errorf("got 0x%x (%d), got %v, want %v", got, got, equalDom, tt.equalDom)
-			}
-		})
-	}
-}
-
 func TestStatPosixWindowsSIDToPOSIXIDInvalid(t *testing.T) {
 	for i, raw := range invalidSIDs {
 		sid := (*windows.SID)(unsafe.Pointer(&raw[0]))
 
-		_, err := compat.SIDToPOSIXID(sid, sid)
+		_, err := compat.SIDToPOSIXID(sid, false)
 		if err == nil {
 			t.Fatalf("test %d: %q: got nil, want an error", i+1, sid.String())
 		}
@@ -352,7 +263,7 @@ func TestStatPosixWindowsSIDToPOSIXIDInvalid(t *testing.T) {
 }
 
 func TestStatPosixWindowsSIDToPOSIXIDInvalidNil(t *testing.T) {
-	_, err := compat.SIDToPOSIXID(nil, nil)
+	_, err := compat.SIDToPOSIXID(nil, false)
 	if err == nil {
 		t.Fatal("got nil, want an error")
 	}

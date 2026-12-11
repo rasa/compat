@@ -6,9 +6,11 @@
 package compat
 
 import (
+	"errors"
 	"fmt"
+	"math"
 	"os"
-	"strings"
+	"sync"
 	"syscall"
 	"unsafe"
 
@@ -44,70 +46,140 @@ type LSA_POLICY_ACCOUNT_DOMAIN_INFO struct {
 
 var (
 	modadvapi32                   = windows.NewLazySystemDLL("advapi32.dll")
-	procCopySid                   = modadvapi32.NewProc("CopySid")
 	procEqualDomainSid            = modadvapi32.NewProc("EqualDomainSid")
-	procGetNamedSecurityInfoW     = modadvapi32.NewProc("GetNamedSecurityInfoW")
-	procIsValidSid                = modadvapi32.NewProc("IsValidSid")
 	procLsaOpenPolicy             = modadvapi32.NewProc("LsaOpenPolicy")
 	procLsaQueryInformationPolicy = modadvapi32.NewProc("LsaQueryInformationPolicy")
+	procLsaQueryTrustedDomainInfo = modadvapi32.NewProc("LsaQueryTrustedDomainInfo")
 	procLsaFreeMemory             = modadvapi32.NewProc("LsaFreeMemory")
 	procLsaClose                  = modadvapi32.NewProc("LsaClose")
+	procNetGetDCName              = windows.NewLazySystemDLL("netapi32.dll").NewProc("NetGetDCName")
 )
 
 func getFileOwnerAndGroupSIDs(name string) (*windows.SID, *windows.SID, error) {
-	var owner, group *windows.SID
-
-	name16, err := windows.UTF16PtrFromString(name)
+	sd, err := windows.GetNamedSecurityInfo(name, windows.SE_FILE_OBJECT, windows.OWNER_SECURITY_INFORMATION|windows.GROUP_SECURITY_INFORMATION)
 	if err != nil {
-		return nil, nil, fmt.Errorf("invalid file path: %w", err)
+		return nil, nil, err
 	}
-
-	r0, _, _ := procGetNamedSecurityInfoW.Call(
-		uintptr(unsafe.Pointer(name16)),
-		1, // SE_FILE_OBJECT
-		OWNER_SECURITY_INFORMATION|GROUP_SECURITY_INFORMATION,
-		uintptr(unsafe.Pointer(&owner)),
-		uintptr(unsafe.Pointer(&group)),
-		0, 0, 0,
-	)
-	if r0 != 0 {
-		return nil, nil, fmt.Errorf("failed to get named security info: %w", windows.Errno(r0))
+	owner, _, err := sd.Owner()
+	if err != nil {
+		return nil, nil, err
 	}
-
-	return owner, group, nil
+	group, _, err := sd.Group()
+	return owner, group, err
 }
 
-func getPrimaryDomainSID() (*windows.SID, error) {
+const policyDnsDomainInformation = 12
+
+type policyDNSDomainInfo struct {
+	name, dnsDomain, dnsForest LSA_UNICODE_STRING
+	guid                       windows.GUID
+	sid                        *windows.SID
+}
+
+// The account domain is the local SAM. The DNS domain is absent on a workgroup machine.
+func queryDomainSID(class uintptr) (*windows.SID, error) {
 	handle, err := lsaOpenPolicy(nil, POLICY_VIEW_LOCAL_INFORMATION)
 	if err != nil {
 		return nil, err
 	}
-	defer procLsaClose.Call(uintptr(handle)) //nolint:errcheck
-
+	defer procLsaClose.Call(uintptr(handle))
 	var buffer unsafe.Pointer
-
-	r0, _, _ := procLsaQueryInformationPolicy.Call(
-		uintptr(handle),
-		uintptr(PolicyAccountDomainInformation),
-		uintptr(unsafe.Pointer(&buffer)),
-	)
-	if r0 != 0 {
-		return nil, fmt.Errorf("failed to query information policy: %w", windows.Errno(r0))
+	status, _, _ := procLsaQueryInformationPolicy.Call(uintptr(handle), class, uintptr(unsafe.Pointer(&buffer)))
+	if status != 0 {
+		return nil, windows.NTStatus(status)
 	}
-	defer procLsaFreeMemory.Call(uintptr(buffer)) //nolint:errcheck
+	defer procLsaFreeMemory.Call(uintptr(buffer))
+	if class == policyDnsDomainInformation {
+		sid := (*policyDNSDomainInfo)(buffer).sid
+		if sid == nil {
+			return nil, nil
+		}
+		return copySid(sid)
+	}
+	return copySid((*LSA_POLICY_ACCOUNT_DOMAIN_INFO)(buffer).DomainSid)
+}
 
-	info := (*LSA_POLICY_ACCOUNT_DOMAIN_INFO)(buffer)
+var getAccountDomainSID = sync.OnceValues(func() (*windows.SID, error) { return queryDomainSID(PolicyAccountDomainInformation) })
+var getPrimaryDomainSID = sync.OnceValues(func() (*windows.SID, error) { return queryDomainSID(policyDnsDomainInformation) })
 
-	sidCopy, err := copySid(info.DomainSid)
+func currentLogonSID() (*windows.SID, error) {
+	groups, err := windows.GetCurrentProcessToken().GetTokenGroups()
 	if err != nil {
 		return nil, err
 	}
+	for _, g := range groups.AllGroups() {
+		if g.Attributes&windows.SE_GROUP_LOGON_ID == windows.SE_GROUP_LOGON_ID {
+			return copySid(g.Sid)
+		}
+	}
+	return nil, nil
+}
 
-	return sidCopy, nil
+var getLogonSID = sync.OnceValues(currentLogonSID)
+
+// Only successful lookups are cached. A controller may be temporarily unavailable.
+var trustedOffsets sync.Map // map[string]uint32 keyed by domain SID
+
+// Ask the primary domain controller for the trust's configured POSIX offset.
+func trustedDomainOffset(domain *windows.SID) (uint32, error) {
+	key := domain.String()
+	if offset, ok := trustedOffsets.Load(key); ok {
+		return offset.(uint32), nil
+	}
+	var dc *uint16
+	status, _, _ := procNetGetDCName.Call(0, 0, uintptr(unsafe.Pointer(&dc)))
+	if status != 0 {
+		return 0, windows.Errno(status)
+	}
+	defer windows.NetApiBufferFree((*byte)(unsafe.Pointer(dc)))
+	var server windows.NTUnicodeString
+	windows.RtlInitUnicodeString(&server, dc)
+	handle, err := lsaOpenPolicy(&server, POLICY_VIEW_LOCAL_INFORMATION)
+	if err != nil {
+		return 0, err
+	}
+	defer procLsaClose.Call(uintptr(handle))
+	const trustedPosixOffsetInformation = 3
+	var offset *uint32
+	status, _, _ = procLsaQueryTrustedDomainInfo.Call(uintptr(handle), uintptr(unsafe.Pointer(domain)), trustedPosixOffsetInformation, uintptr(unsafe.Pointer(&offset)))
+	if status != 0 {
+		return 0, windows.NTStatus(status)
+	}
+	defer procLsaFreeMemory.Call(uintptr(unsafe.Pointer(offset)))
+	if *offset <= 0x100000 {
+		return 0, fmt.Errorf("invalid POSIX offset %#x for domain %s", *offset, domain)
+	}
+	cached, _ := trustedOffsets.LoadOrStore(key, *offset)
+	return cached.(uint32), nil
+}
+
+func accountOffset(account *windows.SID) (uint32, error) {
+	// The caller has verified S-1-5-21-X-Y-Z-RID. Construct its domain SID.
+	var domain *windows.SID
+	err := windows.AllocateAndInitializeSid(&windows.SECURITY_NT_AUTHORITY, 4, 21, account.SubAuthority(1), account.SubAuthority(2), account.SubAuthority(3), 0, 0, 0, 0, &domain)
+	if err != nil {
+		return 0, err
+	}
+	defer windows.FreeSid(domain)
+	primary, primaryErr := getPrimaryDomainSID()
+	if primary != nil && domain.Equals(primary) {
+		return 0x100000, nil
+	}
+	local, localErr := getAccountDomainSID()
+	if local != nil && domain.Equals(local) {
+		return 0x30000, nil
+	}
+	if err := errors.Join(primaryErr, localErr); err != nil {
+		return 0, err
+	}
+	if primary == nil {
+		return 0, fmt.Errorf("unknown account domain %s", domain)
+	}
+	return trustedDomainOffset(domain)
 }
 
 func getRID(sid *windows.SID) (int, error) {
-	if sid == nil {
+	if !isValidSid(sid) {
 		return UnknownID, os.ErrInvalid
 	}
 
@@ -119,138 +191,112 @@ func getRID(sid *windows.SID) (int, error) {
 	return int(sid.SubAuthority(count - 1)), nil
 }
 
-var wellKnownSIDToGID = map[string]int{
-	"S-1-1-0":      0x30201, //nolint:mnd // 197121 // Everyone
-	"S-1-5-5-":     0xfff,   //nolint:mnd
-	"S-1-5-32-544": 544,     //nolint:mnd // Administrators
-	"S-1-5-32-545": 545,     //nolint:mnd // Users
-	"S-1-5-32-546": 546,     //nolint:mnd // Guests
-	"S-1-5-32-547": 547,     //nolint:mnd // Power Users
-	"S-1-5-32-548": 548,     //nolint:mnd // Account Operators
-	"S-1-5-32-549": 549,     //nolint:mnd // Server Operators
-	"S-1-5-32-550": 550,     //nolint:mnd // Print Operators
-	"S-1-5-32-551": 551,     //nolint:mnd // Backup Operators
-	"S-1-5-32-552": 552,     //nolint:mnd // Replicators
+// See https://cygwin.com/cygwin-ug-net/ntsec.html
+func sidToPOSIXID(sid *windows.SID, group bool) (int, error) {
+	if !isValidSid(sid) || sid.SubAuthorityCount() == 0 {
+		return UnknownID, os.ErrInvalid
+	}
+	mappings, err := configuredSIDMappings()
+	if err != nil {
+		return UnknownID, err
+	}
+	if len(mappings) > 0 {
+		if id, ok := mappings[sidMappingKey{sid.String(), group}]; ok {
+			return posixID(0, id)
+		}
+	}
+	return defaultSIDToPOSIXID(sid, accountOffset, getLogonSID)
 }
 
-// See https://cygwin.com/cygwin-ug-net/ntsec.html
-func sidToPOSIXID(sid *windows.SID, primaryDomainSid *windows.SID) (int, error) {
-	if sid == nil {
-		return 0, os.ErrInvalid
+func posixID(offset, rid uint32) (int, error) {
+	if rid >= math.MaxUint32-offset || uint64(offset)+uint64(rid) > uint64(math.MaxInt) {
+		return UnknownID, fmt.Errorf("POSIX ID out of range: %#x + %#x", offset, rid)
 	}
+	return int(offset + rid), nil
+}
 
-	sidStr := sid.String()
-
-	switch {
-	case strings.HasPrefix(sidStr, "S-1-5-32-"):
-		rid, err := getRID(sid)
-		if err != nil {
-			return UnknownID, err
+func defaultSIDToPOSIXID(sid *windows.SID, domainOffset func(*windows.SID) (uint32, error), logonSID func() (*windows.SID, error)) (int, error) {
+	authority := sid.IdentifierAuthority()
+	count := sid.SubAuthorityCount()
+	first := sid.SubAuthority(0)
+	rid := sid.SubAuthority(uint32(count) - 1)
+	switch authority {
+	case windows.SECURITY_NT_AUTHORITY:
+		switch {
+		case count == 1 && knownPOSIXSID(sid):
+			return posixID(0, rid)
+		case count == 2 && first == 32:
+			return posixID(0, rid)
+		case count == 3 && first == 5:
+			current, err := logonSID()
+			if err != nil {
+				return UnknownID, err
+			}
+			if current != nil && sid.Equals(current) {
+				return 0xfff, nil
+			}
+			return 0xffe, nil
+		case count == 5 && first == 21:
+			offset, err := domainOffset(sid)
+			if err != nil {
+				return UnknownID, err
+			}
+			return posixID(offset, rid)
+		case count == 2 && knownPOSIXSID(sid):
+			return posixID(0x1000*first, rid)
 		}
-
-		return 0x20000 + rid, nil //nolint:mnd
-	case strings.HasPrefix(sidStr, "S-1-5-21-"):
-		rid, err := getRID(sid)
-		if err != nil {
-			return UnknownID, err
+	case windows.SECURITY_MANDATORY_LABEL_AUTHORITY:
+		if count == 1 {
+			return posixID(0x60000, rid)
 		}
-
-		b, err := equalDomainSid(sid, primaryDomainSid)
-		if err != nil {
-			return UnknownID, err
-		}
-
-		if b {
-			return 0x40000 + rid, nil //nolint:mnd
-		}
-
-		return 0x30000 + rid, nil //nolint:mnd
+	case windows.SECURITY_NULL_SID_AUTHORITY, windows.SECURITY_WORLD_SID_AUTHORITY:
+		// Cygwin excludes NULL and Everyone from account lookup.
 	default:
-		// fallthrough
-	}
-
-	for prefix, gid := range wellKnownSIDToGID {
-		if strings.HasPrefix(sidStr, prefix) {
-			return gid, nil
+		if count == 1 && knownPOSIXSID(sid) {
+			return posixID(0x10000+0x100*uint32(authority.Value[5]), rid)
 		}
 	}
+	return UnknownID, fmt.Errorf("unsupported SID: %s", sid)
+}
 
-	return UnknownID, fmt.Errorf("unsupported SID: %s", sidStr)
+// Windows recognizes account SIDs separately from arbitrary values under the same authority.
+func knownPOSIXSID(sid *windows.SID) bool {
+	for kind := windows.WELL_KNOWN_SID_TYPE(windows.WinLocalSid); kind <= windows.WinBuiltinDeviceOwnersSid; kind++ {
+		if sid.IsWellKnown(kind) {
+			return true
+		}
+	}
+	return false
 }
 
 func nameFromSID(sid *windows.SID) (string, error) {
-	if sid == nil {
+	if !isValidSid(sid) {
 		return "", os.ErrInvalid
 	}
-
-	// See https://learn.microsoft.com/en-us/windows/win32/secauthz/searching-for-a-sid-in-an-access-token-in-c--
-	const MAX_NAME = 256
-
-	var (
-		nameLen   uint32 = MAX_NAME
-		domainLen uint32 = MAX_NAME
-	)
-
-	name16 := make([]uint16, nameLen)
-	domain16 := make([]uint16, domainLen)
-
-	var sidUse uint32
-
-	err := windows.LookupAccountSid(
-		nil, // Local system
-		sid,
-		&name16[0],
-		&nameLen,
-		&domain16[0],
-		&domainLen,
-		&sidUse,
-	)
+	name, domain, _, err := sid.LookupAccount("")
 	if err != nil {
-		return "", fmt.Errorf("cannot get name from SID %q: %w", sid.String(), err)
+		return "", err
 	}
-
-	name := windows.UTF16ToString(name16[:nameLen])
-	domain := windows.UTF16ToString(domain16[:domainLen])
-
 	if domain != "" {
 		name = domain + `\` + name
 	}
-
 	return name, nil
 }
 
 func getUserGroup(path string) (int, int, string, string, error) {
-	ownerSID, groupSID, err := getFileOwnerAndGroupSIDs(path)
+	owner, group, err := getFileOwnerAndGroupSIDs(path)
 	if err != nil {
 		return UnknownID, UnknownID, "", "", err
 	}
+	return ownershipFromSIDs(owner, group)
+}
 
-	primaryDomainSID, err := getPrimaryDomainSID()
-	if err != nil {
-		return UnknownID, UnknownID, "", "", err
-	}
-
-	uid, err := sidToPOSIXID(ownerSID, primaryDomainSID)
-	if err != nil {
-		return UnknownID, UnknownID, "", "", err
-	}
-
-	gid, err := sidToPOSIXID(groupSID, primaryDomainSID)
-	if err != nil {
-		return UnknownID, UnknownID, "", "", err
-	}
-
-	user, err := nameFromSID(ownerSID)
-	if err != nil {
-		return UnknownID, UnknownID, "", "", err
-	}
-
-	group, err := nameFromSID(groupSID)
-	if err != nil {
-		return UnknownID, UnknownID, "", "", err
-	}
-
-	return uid, gid, user, group, nil
+func ownershipFromSIDs(owner, group *windows.SID) (int, int, string, string, error) {
+	uid, uidErr := sidToPOSIXID(owner, false)
+	gid, gidErr := sidToPOSIXID(group, true)
+	user, userErr := nameFromSID(owner)
+	groupName, groupErr := nameFromSID(group)
+	return uid, gid, user, groupName, errors.Join(uidErr, gidErr, userErr, groupErr)
 }
 
 func equalDomainSid(sid1, sid2 *windows.SID) (bool, error) {
@@ -277,21 +323,9 @@ func equalDomainSid(sid1, sid2 *windows.SID) (bool, error) {
 	return equal != 0, nil
 }
 
-// Used only in the tests, for now.
-func isValidSid(sid *windows.SID) bool {
-	if sid == nil {
-		return false
-	}
+func isValidSid(sid *windows.SID) bool { return sid != nil && sid.IsValid() }
 
-	r1, _, _ := syscall.SyscallN(
-		procIsValidSid.Addr(),
-		uintptr(unsafe.Pointer(sid)),
-	)
-
-	return r1 != 0
-}
-
-func lsaOpenPolicy(systemName *uint16, access uint32) (handle windows.Handle, err error) {
+func lsaOpenPolicy(systemName *windows.NTUnicodeString, access uint32) (handle windows.Handle, err error) {
 	var objectAttrs LSA_OBJECT_ATTRIBUTES
 
 	r0, _, _ := procLsaOpenPolicy.Call(
@@ -301,7 +335,7 @@ func lsaOpenPolicy(systemName *uint16, access uint32) (handle windows.Handle, er
 		uintptr(unsafe.Pointer(&handle)),
 	)
 	if r0 != 0 {
-		return windows.InvalidHandle, fmt.Errorf("failed to open LSA policy: %w", windows.Errno(r0))
+		return windows.InvalidHandle, fmt.Errorf("failed to open LSA policy: %w", windows.NTStatus(r0))
 	}
 
 	return handle, nil
@@ -312,17 +346,5 @@ func copySid(src *windows.SID) (*windows.SID, error) {
 		return nil, os.ErrInvalid
 	}
 
-	length := windows.GetLengthSid(src)
-	dst := make([]byte, length)
-
-	ret, _, err := procCopySid.Call(
-		uintptr(length),
-		uintptr(unsafe.Pointer(&dst[0])),
-		uintptr(unsafe.Pointer(src)),
-	)
-	if ret == 0 {
-		return nil, err
-	}
-
-	return (*windows.SID)(unsafe.Pointer(&dst[0])), nil
+	return src.Copy()
 }

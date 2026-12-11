@@ -419,6 +419,17 @@ opening the file.<br/>
 
 Sets the initial default umask. When unset, `0o022` is used.
 
+#### `COMPAT_USER_MAPPING` — Windows only
+
+Set this to the path of an optional NTFS-3G-style mapping file before the
+first ownership lookup. Each line contains numeric `UID:GID:SID` fields.
+Leave the UID or GID empty to override only one role. For example,
+`1000::S-1-5-21-111-222-333-1001` sets the UID for that SID to 1000.
+Blank lines and lines beginning with `#` are ignored. Only explicit entries
+are supported. Unlisted SIDs use the default Cygwin-style mapping.
+Invalid files produce an ownership lookup error. Restart the process to
+pick up changes.
+
 ### Test configuration
 
 The following variables are used only by the project's test suite.

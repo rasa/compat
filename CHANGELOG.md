@@ -9,16 +9,20 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ### Added
 
+- Add `COMPAT_USER_MAPPING` variable to map SIDs to UIDs/GIDs via NTFS-3G-style mapping file
+
 ### Fixed
 
 ### Changed
+
+- Change Windows UID/GID mapping to align more with Cygwin.
 
 ## [v0.5.8](https://github.com/rasa/compat/compare/v0.5.7...v0.5.8)
 
 ### Added
 
 - Add `ErrUmaskChanged` error (Unix-like systems only).
-- Add `ErrInvalidUmask` error (Windows only).
+-	Add `ErrInvalidUmask` error (Windows only).
 
 ### Fixed
 
@@ -60,7 +64,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 - Remove `FileInfo`'s `MTime()` as it duplicated `ModTime()`. **BREAKING CHANGE**
 - Remove `FileInfo`'s `Info()` as it's provided now. **BREAKING CHANGE**
 - Remove consts package as unneeded. **BREAKING CHANGE**
-- Remove O_*and Mode* constants. **BREAKING CHANGE**
+- Remove O_* and Mode* constants. **BREAKING CHANGE**
 - Deprecate `IsUnsupportedError()`. Will be removed eventually.
 - Deprecate `SupportsRelativeFstat()`. Will be removed eventually.
 
@@ -347,7 +351,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ### Changed
 
-- Rename Device*functions to Partition* to be more user friendly.
+- Rename Device* functions to Partition* to be more user friendly.
 
 ## [v0.3.0](https://github.com/rasa/compat/compare/v0.2.0...v0.3.0)
 
