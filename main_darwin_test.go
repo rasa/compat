@@ -23,6 +23,7 @@ const (
 var fsTests = []fsTest{
 	{nativeFS, testVars{}},
 	{"APFS", testVars{}},
+	{"APFSX", testVars{}},
 	{"HFS+", testVars{}},
 	{"HFS+J", testVars{}},
 	{"HFSX", testVars{}},
@@ -264,6 +265,8 @@ func mkfsSpecFor(fsName string) (mkSpec, bool) {
 	switch name {
 	case "APFS", "HFS+", "HFS+J", "HFSX", "JHFS+", "JHFS+X", "UDF":
 		return mkSpec{fsArg: name, volname: "compatfs"}, true
+	case "APFSX":
+		return mkSpec{fsArg: "Case-sensitive APFS", volname: "compatfs"}, true
 	case "EXFAT":
 		return mkSpec{fsArg: "ExFAT", volname: "compatfs"}, true
 	case "FAT32":
