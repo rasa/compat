@@ -16,7 +16,7 @@ name: build-matrix
         default: "bldtest"
         type: string
       runner:
-        default: "ubuntu-24.04"
+        default: "ubuntu-26.04"
         type: string
       sudo:
         default: "yes"
@@ -44,7 +44,7 @@ name: build-matrix
         type: string
       runner:
         description: "Runner or runner group to use"
-        default: "ubuntu-24.04"
+        default: "ubuntu-26.04"
         type: choice
         options:
           - ubuntu-26.04
