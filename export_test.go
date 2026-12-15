@@ -3,6 +3,10 @@
 
 package compat
 
+// casesensitive.go
+
+var ProbeCaseSensitive = probeCaseSensitive
+
 // dir.go
 
 var (
