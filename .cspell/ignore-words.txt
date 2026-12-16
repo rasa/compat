@@ -14,6 +14,10 @@
 ## is regenerated.
 ##
 
+APFSX
+iscasesensitive
+casesensitive
+
 acifani                   #  4 hits in  2 files
 adrg                      #  4 hits in  2 files
 advapi                    # 32 hits in  6 files
