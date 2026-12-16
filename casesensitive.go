@@ -10,11 +10,11 @@ import (
 	"strings"
 )
 
-// IsCaseSensitive reports whether file name lookup in the named directory
-// is case-sensitive. If the directory is a symbolic link, the link is followed.
+// IsCaseSensitive reports whether file names in the named directory are
+// case-sensitive. If the directory is a symbolic link, the link is followed.
 //
-// If the OS cannot determine case sensitivity, a temporary file is created
-// in the directory, looked up using a different case, and removed.
+// If the OS cannot determine case sensitivity, an attempt is made to create
+// two temporary files with names differing only in case, then remove them.
 // In this case, the caller must have permission to create and remove files.
 //
 // Case sensitivity can vary by directory, even on the same filesystem.
@@ -55,22 +55,22 @@ func probeCaseSensitive(dir string) (sensitive bool, err error) {
 		return false, err
 	}
 
-	fi, err := os.Lstat(name)
-	if err != nil {
-		return false, err
-	}
-
 	// Only change the case of the file name, not the directory name.
 	other := filepath.Join(dir, strings.ToUpper(filepath.Base(name)))
 
-	fi2, err := os.Lstat(other)
-	if errors.Is(err, os.ErrNotExist) {
-		return true, nil
+	// Use O_EXCL, as Lstat/SameFile may give a different result on iOS.
+	fp, err = os.OpenFile(other, os.O_CREATE|os.O_EXCL|os.O_WRONLY, 0o600)
+	if errors.Is(err, os.ErrExist) {
+		return false, nil
 	}
 	if err != nil {
 		return false, err
 	}
 
-	// A different file with the same name, ignoring case, may already exist.
-	return !os.SameFile(fi, fi2), nil
+	err = errors.Join(fp.Close(), os.Remove(other))
+	if err != nil {
+		return false, err
+	}
+
+	return true, nil
 }
