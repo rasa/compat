@@ -658,6 +658,11 @@ when they include:
 Before submitting a pull request, run the applicable tests and format the code
 with the standard Go tools.
 
+## Security
+
+Please do not open a public issue for security vulnerabilities. Report them privately through GitHub's [private vulnerability reporting](https://github.com/rasa/compat/security), which keeps the report visible only to you and the maintainers until a fix is released.
+
+
 ## License
 
 `compat` is available under the [MIT License](LICENSE).
