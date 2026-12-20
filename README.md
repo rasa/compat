@@ -56,6 +56,7 @@ Solaris, illumos, JavaScript/WebAssembly, WASI and TinyGo. Newly introduced Go t
 * [Comparing Stat Across Linux and Windows](#comparing-stat-across-linux-and-windows)
 * [Related cross-platform Go packages](#related-cross-platform-go-packages)
 * [Contributing](#contributing)
+* [Security](#security)
 * [License](#license)
 <!--te-->
 
