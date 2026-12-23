@@ -7,6 +7,10 @@ package compat
 
 // BuildBits returns the number of CPU bits for the build target.
 // For 386, arm, mips, and mipsle, it's 32. For all other targets, it's 64.
+//
+// Deprecated: Use strconv.IntSize instead.`
+//
+// This function will be removed in a future release.
 func BuildBits() int {
 	return 32 //nolint:mnd
 }
