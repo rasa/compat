@@ -154,7 +154,12 @@ func getFinalPathNameByHandleGUID(h windows.Handle) (string, error) {
 		if bufSize == 0 {
 			n, err = windows.GetFinalPathNameByHandle(h, nil, 0, FILE_NAME_NORMALIZED|VOLUME_NAME_GUID)
 		} else {
-			n, err = windows.GetFinalPathNameByHandle(h, &buf[0], uint32(len(buf)), FILE_NAME_NORMALIZED|VOLUME_NAME_GUID) //nolint:gosec
+			n, err = windows.GetFinalPathNameByHandle(
+				h,
+				&buf[0],
+				uint32(len(buf)),
+				FILE_NAME_NORMALIZED|VOLUME_NAME_GUID,
+			) //nolint:gosec
 		}
 
 		if n == 0 {

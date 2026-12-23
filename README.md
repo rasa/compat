@@ -56,6 +56,7 @@ Solaris, illumos, JavaScript/WebAssembly, WASI and TinyGo. Newly introduced Go t
 * [Comparing Stat Across Linux and Windows](#comparing-stat-across-linux-and-windows)
 * [Related cross-platform Go packages](#related-cross-platform-go-packages)
 * [Contributing](#contributing)
+* [Security](#security)
 * [License](#license)
 <!--te-->
 
@@ -657,6 +658,11 @@ when they include:
 
 Before submitting a pull request, run the applicable tests and format the code
 with the standard Go tools.
+
+## Security
+
+Please do not open a public issue for security vulnerabilities. Report them privately through GitHub's [private vulnerability reporting](https://github.com/rasa/compat/security), which keeps the report visible only to you and the maintainers until a fix is released.
+
 
 ## License
 

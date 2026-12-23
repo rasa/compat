@@ -16,6 +16,10 @@ var cpuBitsOnce struct {
 
 // CPUBits returns the number of bits on the CPU. Currently, on plan9, and wasm,
 // BuildBits() is returned.
+//
+// Deprecated: do not use.
+//
+// This function will be removed in a future release.
 func CPUBits() (int, error) {
 	cpuBitsOnce.Do(func() {
 		cpuBitsOnce.cpuBits, cpuBitsOnce.err = cpuBits()
