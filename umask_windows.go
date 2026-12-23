@@ -15,22 +15,26 @@ var umaskErr error
 
 func initUmask() error {
 	var startingUmask uint64 = initialUmask
+
 	umaskErr = nil
 	umask := strings.TrimSpace(os.Getenv("UMASK"))
 	umask = strings.TrimPrefix(strings.ToLower(umask), "0o")
 
 	if umask != "" {
 		var intVal uint64
+
 		intVal, umaskErr = strconv.ParseUint(umask, 8, 32)
 		if umaskErr == nil {
 			if intVal > umaskMask {
 				umaskErr = ErrInvalidUmask
 			}
+
 			startingUmask = intVal & umaskMask
 		}
 	}
 
 	savedUmask.Store(startingUmask)
+
 	return umaskErr
 }
 
@@ -45,6 +49,7 @@ func Umask(mask int) int {
 
 	umaskErr = nil
 	oldUmask := savedUmask.Swap(uint64(mask) & umaskMask) //nolint:gosec
+
 	return int(oldUmask)
 }
 

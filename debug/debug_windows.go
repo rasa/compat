@@ -14,10 +14,9 @@ import (
 	"strings"
 	"testing"
 
-	"golang.org/x/sys/windows"
-
 	"github.com/rasa/compat/debug/consts"
 	"github.com/rasa/compat/golang"
+	"golang.org/x/sys/windows"
 )
 
 func init() {

@@ -66,7 +66,7 @@ func samePartitionl() {
 
 	err := compat.Link(name, link)
 	if err != nil {
-		log.Fatal(err) //nolint:gocritic
+		log.Fatal(err)
 	}
 
 	defer os.Remove(link)
@@ -113,6 +113,7 @@ func sameFilel() {
 	}
 
 	writeFile()
+
 	link := "link" + filepath.Ext(name)
 
 	err := compat.Link(name, link)

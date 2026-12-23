@@ -16,6 +16,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 ### Changed
 
 - Change Windows UID/GID mapping to align more with Cygwin.
+- Deprecate `BuildBits()`. Use `strconv.IntSize` instead.
+- Deprecate `CPUBits()`.
 
 ## [v0.5.8](https://github.com/rasa/compat/compare/v0.5.7...v0.5.8)
 

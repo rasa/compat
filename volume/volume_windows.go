@@ -19,10 +19,9 @@ import (
 	"strconv"
 	"strings"
 
-	"golang.org/x/sys/windows"
-
 	"github.com/rasa/compat"
 	"github.com/rasa/compat/debug/consts"
+	"golang.org/x/sys/windows"
 )
 
 func Volumes(Mounts []Mount) ([]Volume, error) {

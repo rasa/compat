@@ -13,9 +13,8 @@ import (
 	"testing"
 	"time"
 
-	"golang.org/x/sys/windows"
-
 	"github.com/rasa/compat"
+	"golang.org/x/sys/windows"
 )
 
 func TestRootIsRoot(t *testing.T) {

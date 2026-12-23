@@ -56,15 +56,22 @@ var (
 )
 
 func getFileOwnerAndGroupSIDs(name string) (*windows.SID, *windows.SID, error) {
-	sd, err := windows.GetNamedSecurityInfo(name, windows.SE_FILE_OBJECT, windows.OWNER_SECURITY_INFORMATION|windows.GROUP_SECURITY_INFORMATION)
+	sd, err := windows.GetNamedSecurityInfo(
+		name,
+		windows.SE_FILE_OBJECT,
+		windows.OWNER_SECURITY_INFORMATION|windows.GROUP_SECURITY_INFORMATION,
+	)
 	if err != nil {
 		return nil, nil, err
 	}
+
 	owner, _, err := sd.Owner()
 	if err != nil {
 		return nil, nil, err
 	}
+
 	group, _, err := sd.Group()
+
 	return owner, group, err
 }
 
@@ -83,35 +90,44 @@ func queryDomainSID(class uintptr) (*windows.SID, error) {
 		return nil, err
 	}
 	defer procLsaClose.Call(uintptr(handle))
+
 	var buffer unsafe.Pointer
+
 	status, _, _ := procLsaQueryInformationPolicy.Call(uintptr(handle), class, uintptr(unsafe.Pointer(&buffer)))
 	if status != 0 {
 		return nil, windows.NTStatus(status)
 	}
 	defer procLsaFreeMemory.Call(uintptr(buffer))
+
 	if class == policyDnsDomainInformation {
 		sid := (*policyDNSDomainInfo)(buffer).sid
 		if sid == nil {
 			return nil, nil
 		}
+
 		return copySid(sid)
 	}
+
 	return copySid((*LSA_POLICY_ACCOUNT_DOMAIN_INFO)(buffer).DomainSid)
 }
 
-var getAccountDomainSID = sync.OnceValues(func() (*windows.SID, error) { return queryDomainSID(PolicyAccountDomainInformation) })
-var getPrimaryDomainSID = sync.OnceValues(func() (*windows.SID, error) { return queryDomainSID(policyDnsDomainInformation) })
+var (
+	getAccountDomainSID = sync.OnceValues(func() (*windows.SID, error) { return queryDomainSID(PolicyAccountDomainInformation) })
+	getPrimaryDomainSID = sync.OnceValues(func() (*windows.SID, error) { return queryDomainSID(policyDnsDomainInformation) })
+)
 
 func currentLogonSID() (*windows.SID, error) {
 	groups, err := windows.GetCurrentProcessToken().GetTokenGroups()
 	if err != nil {
 		return nil, err
 	}
+
 	for _, g := range groups.AllGroups() {
 		if g.Attributes&windows.SE_GROUP_LOGON_ID == windows.SE_GROUP_LOGON_ID {
 			return copySid(g.Sid)
 		}
 	}
+
 	return nil, nil
 }
 
@@ -126,55 +142,88 @@ func trustedDomainOffset(domain *windows.SID) (uint32, error) {
 	if offset, ok := trustedOffsets.Load(key); ok {
 		return offset.(uint32), nil
 	}
+
 	var dc *uint16
+
 	status, _, _ := procNetGetDCName.Call(0, 0, uintptr(unsafe.Pointer(&dc)))
 	if status != 0 {
 		return 0, windows.Errno(status)
 	}
 	defer windows.NetApiBufferFree((*byte)(unsafe.Pointer(dc)))
+
 	var server windows.NTUnicodeString
 	windows.RtlInitUnicodeString(&server, dc)
+
 	handle, err := lsaOpenPolicy(&server, POLICY_VIEW_LOCAL_INFORMATION)
 	if err != nil {
 		return 0, err
 	}
 	defer procLsaClose.Call(uintptr(handle))
+
 	const trustedPosixOffsetInformation = 3
+
 	var offset *uint32
-	status, _, _ = procLsaQueryTrustedDomainInfo.Call(uintptr(handle), uintptr(unsafe.Pointer(domain)), trustedPosixOffsetInformation, uintptr(unsafe.Pointer(&offset)))
+
+	status, _, _ = procLsaQueryTrustedDomainInfo.Call(
+		uintptr(handle),
+		uintptr(unsafe.Pointer(domain)),
+		trustedPosixOffsetInformation,
+		uintptr(unsafe.Pointer(&offset)),
+	)
 	if status != 0 {
 		return 0, windows.NTStatus(status)
 	}
 	defer procLsaFreeMemory.Call(uintptr(unsafe.Pointer(offset)))
+
 	if *offset <= 0x100000 {
 		return 0, fmt.Errorf("invalid POSIX offset %#x for domain %s", *offset, domain)
 	}
+
 	cached, _ := trustedOffsets.LoadOrStore(key, *offset)
+
 	return cached.(uint32), nil
 }
 
 func accountOffset(account *windows.SID) (uint32, error) {
 	// The caller has verified S-1-5-21-X-Y-Z-RID. Construct its domain SID.
 	var domain *windows.SID
-	err := windows.AllocateAndInitializeSid(&windows.SECURITY_NT_AUTHORITY, 4, 21, account.SubAuthority(1), account.SubAuthority(2), account.SubAuthority(3), 0, 0, 0, 0, &domain)
+
+	err := windows.AllocateAndInitializeSid(
+		&windows.SECURITY_NT_AUTHORITY,
+		4,
+		21,
+		account.SubAuthority(1),
+		account.SubAuthority(2),
+		account.SubAuthority(3),
+		0,
+		0,
+		0,
+		0,
+		&domain,
+	)
 	if err != nil {
 		return 0, err
 	}
 	defer windows.FreeSid(domain)
+
 	primary, primaryErr := getPrimaryDomainSID()
 	if primary != nil && domain.Equals(primary) {
 		return 0x100000, nil
 	}
+
 	local, localErr := getAccountDomainSID()
 	if local != nil && domain.Equals(local) {
 		return 0x30000, nil
 	}
+
 	if err := errors.Join(primaryErr, localErr); err != nil {
 		return 0, err
 	}
+
 	if primary == nil {
 		return 0, fmt.Errorf("unknown account domain %s", domain)
 	}
+
 	return trustedDomainOffset(domain)
 }
 
@@ -196,15 +245,18 @@ func sidToPOSIXID(sid *windows.SID, group bool) (int, error) {
 	if !isValidSid(sid) || sid.SubAuthorityCount() == 0 {
 		return UnknownID, os.ErrInvalid
 	}
+
 	mappings, err := configuredSIDMappings()
 	if err != nil {
 		return UnknownID, err
 	}
+
 	if len(mappings) > 0 {
 		if id, ok := mappings[sidMappingKey{sid.String(), group}]; ok {
 			return posixID(0, id)
 		}
 	}
+
 	return defaultSIDToPOSIXID(sid, accountOffset, getLogonSID)
 }
 
@@ -212,14 +264,20 @@ func posixID(offset, rid uint32) (int, error) {
 	if rid >= math.MaxUint32-offset || uint64(offset)+uint64(rid) > uint64(math.MaxInt) {
 		return UnknownID, fmt.Errorf("POSIX ID out of range: %#x + %#x", offset, rid)
 	}
+
 	return int(offset + rid), nil
 }
 
-func defaultSIDToPOSIXID(sid *windows.SID, domainOffset func(*windows.SID) (uint32, error), logonSID func() (*windows.SID, error)) (int, error) {
+func defaultSIDToPOSIXID(
+	sid *windows.SID,
+	domainOffset func(*windows.SID) (uint32, error),
+	logonSID func() (*windows.SID, error),
+) (int, error) {
 	authority := sid.IdentifierAuthority()
 	count := sid.SubAuthorityCount()
 	first := sid.SubAuthority(0)
 	rid := sid.SubAuthority(uint32(count) - 1)
+
 	switch authority {
 	case windows.SECURITY_NT_AUTHORITY:
 		switch {
@@ -232,15 +290,18 @@ func defaultSIDToPOSIXID(sid *windows.SID, domainOffset func(*windows.SID) (uint
 			if err != nil {
 				return UnknownID, err
 			}
+
 			if current != nil && sid.Equals(current) {
 				return 0xfff, nil
 			}
+
 			return 0xffe, nil
 		case count == 5 && first == 21:
 			offset, err := domainOffset(sid)
 			if err != nil {
 				return UnknownID, err
 			}
+
 			return posixID(offset, rid)
 		case count == 2 && knownPOSIXSID(sid):
 			return posixID(0x1000*first, rid)
@@ -256,6 +317,7 @@ func defaultSIDToPOSIXID(sid *windows.SID, domainOffset func(*windows.SID) (uint
 			return posixID(0x10000+0x100*uint32(authority.Value[5]), rid)
 		}
 	}
+
 	return UnknownID, fmt.Errorf("unsupported SID: %s", sid)
 }
 
@@ -266,6 +328,7 @@ func knownPOSIXSID(sid *windows.SID) bool {
 			return true
 		}
 	}
+
 	return false
 }
 
@@ -273,13 +336,16 @@ func nameFromSID(sid *windows.SID) (string, error) {
 	if !isValidSid(sid) {
 		return "", os.ErrInvalid
 	}
+
 	name, domain, _, err := sid.LookupAccount("")
 	if err != nil {
 		return "", err
 	}
+
 	if domain != "" {
 		name = domain + `\` + name
 	}
+
 	return name, nil
 }
 
@@ -288,6 +354,7 @@ func getUserGroup(path string) (int, int, string, string, error) {
 	if err != nil {
 		return UnknownID, UnknownID, "", "", err
 	}
+
 	return ownershipFromSIDs(owner, group)
 }
 
@@ -296,6 +363,7 @@ func ownershipFromSIDs(owner, group *windows.SID) (int, int, string, string, err
 	gid, gidErr := sidToPOSIXID(group, true)
 	user, userErr := nameFromSID(owner)
 	groupName, groupErr := nameFromSID(group)
+
 	return uid, gid, user, groupName, errors.Join(uidErr, gidErr, userErr, groupErr)
 }
 
