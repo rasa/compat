@@ -9,10 +9,9 @@
 package compat
 
 import (
-	"golang.org/x/sys/windows"
-
 	"github.com/rasa/compat/golang"
 	"github.com/rasa/compat/robustio"
+	"golang.org/x/sys/windows"
 )
 
 func rename(src, dst string, fns ...Option) error {

@@ -7,9 +7,8 @@ import (
 	"testing"
 	"unsafe"
 
-	"golang.org/x/sys/windows"
-
 	"github.com/rasa/compat"
+	"golang.org/x/sys/windows"
 )
 
 var invalidSIDs = [][]byte{

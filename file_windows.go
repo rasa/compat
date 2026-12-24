@@ -15,10 +15,9 @@ import (
 	"unsafe"
 
 	"github.com/capnspacehook/go-acl"
-	"golang.org/x/sys/windows"
-
 	"github.com/rasa/compat/golang"
 	"github.com/rasa/compat/robustio"
+	"golang.org/x/sys/windows"
 )
 
 // UnknownUsername is returned when the current username is not available.
@@ -253,6 +252,7 @@ func saFromPerm(perm os.FileMode, create bool) (*syscall.SecurityAttributes, err
 	if err != nil {
 		return nil, err
 	}
+
 	perm &^= os.FileMode(umask) //nolint:gosec
 
 	sd, err := sdFromPerm(perm)
@@ -272,6 +272,7 @@ func siFromPerm(perm os.FileMode) (*securityInfo, error) {
 	if err != nil {
 		return nil, err
 	}
+
 	perm &^= os.FileMode(umask) //nolint:gosec
 
 	ownerSid, groupSid, worldSid, err := getSIDs()

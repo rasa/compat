@@ -11,9 +11,8 @@ import (
 	"path/filepath"
 	"testing"
 
-	"golang.org/x/sys/windows"
-
 	"github.com/rasa/compat"
+	"golang.org/x/sys/windows"
 )
 
 func TestACLWindowsSupportsACLsInvalid(t *testing.T) {

@@ -15,9 +15,8 @@ import (
 	"strings"
 	"testing"
 
-	"golang.org/x/sys/windows"
-
 	"github.com/rasa/compat"
+	"golang.org/x/sys/windows"
 )
 
 const (
@@ -770,10 +769,20 @@ func checkChmod(t *testing.T, name string, perm, want os.FileMode, ignore bool, 
 	// Mask all bits but the user's write bits
 	if (want & userWritableMask) != (got & userWritableMask) {
 		if ignore && perm&userWritableMask != userWritableMask {
-			debugf(t, "perm=%03o (%v): got %03o (%v), want %03o (%v) (ignoring: we can't set RO bit if u-w)", perm, perm, got, got, want, want)
+			debugf(
+				t,
+				"perm=%03o (%v): got %03o (%v), want %03o (%v) (ignoring: we can't set RO bit if u-w)",
+				perm,
+				perm,
+				got,
+				got,
+				want,
+				want,
+			)
 
 			return
 		}
+
 		t.Fatalf("perm=%03o (%v): got %03o (%v), want %03o (%v)", perm, perm, got, got, want, want)
 	}
 }

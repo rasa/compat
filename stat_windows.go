@@ -13,9 +13,8 @@ import (
 	"unsafe"
 
 	"github.com/capnspacehook/go-acl"
-	"golang.org/x/sys/windows"
-
 	"github.com/rasa/compat/golang"
+	"golang.org/x/sys/windows"
 )
 
 const perm000 = os.FileMode(0o0)
