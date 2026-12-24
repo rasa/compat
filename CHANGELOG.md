@@ -10,6 +10,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 ### Added
 
 - Add `COMPAT_USER_MAPPING` variable to map SIDs to UIDs/GIDs via NTFS-3G-style mapping file
+- Add `IsCaseSensitive(dirname)`.
 
 ### Fixed
 
