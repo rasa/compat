@@ -26,6 +26,14 @@ func GetOptions() []Option {
 		opts = append(opts, WithAtomicity(options.atomically))
 	}
 
+	if !options.btime.IsZero() {
+		opts = append(opts, WithBTime(options.btime))
+	}
+
+	if !options.ctime.IsZero() {
+		opts = append(opts, WithCTime(options.ctime))
+	}
+
 	if options.defaultFileMode != optionDefaults.defaultFileMode {
 		opts = append(opts, WithDefaultFileMode(options.defaultFileMode))
 	}

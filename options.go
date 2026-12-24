@@ -15,6 +15,8 @@ import (
 
 // Options define the behavior of `WriteFile()`, etc.
 type options struct {
+	btime            time.Time
+	ctime            time.Time
 	nonAtomicReplace bool          // default false
 	atomically       bool          // default false
 	defaultFileMode  os.FileMode   // default 0
@@ -37,6 +39,16 @@ func WithAtomicity(atomically bool) Option {
 	return func(opts *options) {
 		opts.atomically = atomically
 	}
+}
+
+// WithBTime requests that Chtimes set the creation time on supported filesystems.
+func WithBTime(t time.Time) Option {
+	return func(opts *options) { opts.btime = t }
+}
+
+// WithCTime requests that Chtimes set the metadata change time on Windows.
+func WithCTime(t time.Time) Option {
+	return func(opts *options) { opts.ctime = t }
 }
 
 // WithDefaultFileMode sets the default file mode instead of using the
@@ -142,6 +154,8 @@ func (o options) String() string {
 	var builder strings.Builder
 
 	fmt.Fprintf(&builder, "atomically:       %v\n", o.atomically)
+	fmt.Fprintf(&builder, "btime:            %v\n", o.btime)
+	fmt.Fprintf(&builder, "ctime:            %v\n", o.ctime)
 	fmt.Fprintf(&builder, "defaultFileMode:  0o%03o (%v)\n", o.defaultFileMode, o.defaultFileMode)
 	fmt.Fprintf(&builder, "deleteOnClose:    %v\n", o.deleteOnClose)
 	fmt.Fprintf(&builder, "fileMode:         0o%03o (%v)\n", o.fileMode, o.fileMode)

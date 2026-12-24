@@ -60,6 +60,7 @@ func (fs *formatTest) Info() (os.FileInfo, error) {
 	return fs, nil
 }
 
+func (fs *formatTest) MTime() time.Time    { return fs.ModTime() }
 func (fs *formatTest) ATime() time.Time    { return time.Time{} }
 func (fs *formatTest) BTime() time.Time    { return time.Time{} }
 func (fs *formatTest) CTime() time.Time    { return time.Time{} }

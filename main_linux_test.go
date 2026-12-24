@@ -180,7 +180,15 @@ func doTest(m *testing.M, fsTest fsTest, n, testsToRun int, fsToTest, nativeFSTy
 		mountPath = os.TempDir()
 	}
 
-	fmt.Printf("%d/%d: Testing on %v filesystem mounted on %v on %v/%v\n", n, testsToRun, fsName, mountPath, runtime.GOOS, runtime.GOARCH)
+	fmt.Printf(
+		"%d/%d: Testing on %v filesystem mounted on %v on %v/%v\n",
+		n,
+		testsToRun,
+		fsName,
+		mountPath,
+		runtime.GOOS,
+		runtime.GOARCH,
+	)
 
 	if fsTest.fsName == "Native" {
 		code := m.Run()
