@@ -8,7 +8,6 @@
 
 buildbits
 cpubits
-ecrc
 golangci
 goreleaser
 hasperms

@@ -14,50 +14,29 @@
 ## is regenerated.
 ##
 
-APFSX
-iscasesensitive
-casesensitive
-
-acifani                   #  4 hits in  2 files
 adrg                      #  4 hits in  2 files
 advapi                    # 32 hits in  6 files
-ANYVM                     #  4 hits in  1 file: .github/workflows/test-plan9.yml
-anyvm                     # 10 hits in  1 file: .github/workflows/test-plan9.yml
+APFSX                     #  4 hits in  1 file: main_darwin_test.go
 arangodb                  #  2 hits in  1 file: .golangci.yml
 arangolint                #  2 hits in  1 file: .golangci.yml
-archiver                  #  4 hits in  2 files
-armv                      #  2 hits in  1 file: .github/workflows/build-android.yml
-artipacked                #  4 hits in  2 files
 asasalint                 #  2 hits in  1 file: .golangci.yml
 asciicheck                #  2 hits in  1 file: .golangci.yml
-asciichr                  #  4 hits in  1 file: .editorconfig
-Autobuild                 #  6 hits in  1 file: .github/workflows/codeql.yml
-autobuild                 #  2 hits in  1 file: .github/workflows/codeql.yml
-bbwe                      #  2 hits in  1 file: .github/workflows/debug-matrix.yml
 bcryptprimitives          #  4 hits in  2 files
-BETTERLEAKS               #  2 hits in  1 file: .github/mega-linter-shared.yml
 bidichk                   #  2 hits in  1 file: .golangci.yml
-BINARYEN                  #  8 hits in  2 files
-binaryen                  #  8 hits in  3 files
+binaryen                  #  4 hits in  1 file: CHANGELOG.md
 BINFMTFS                  #  2 hits in  1 file: volume/type_linux.go
-bldtest                   # 16 hits in  3 files
+bldtest                   #  6 hits in  1 file: Makefile
 bodyclose                 #  2 hits in  1 file: .golangci.yml
-bootstatus                #  2 hits in  1 file: .github/workflows/test-ios.yml
-btrfs                     # 14 hits in  4 files
 Btrfs                     # 14 hits in  3 files
-bytecodealliance          #  2 hits in  1 file: .github/workflows/test-wasi.yml
+btrfs                     # 10 hits in  3 files
 canonicalheader           #  2 hits in  1 file: .golangci.yml
 Canonicalheader           #  2 hits in  1 file: .golangci.yml
 capnspacehook             #  8 hits in  4 files
 ccessed                   #  2 hits in  1 file: README.md
 CDROM                     #  4 hits in  2 files
-CHECKMAKE                 #  2 hits in  1 file: .github/mega-linter-shared.yml
 checkptr                  #  4 hits in  1 file: golang/syscall/windows/security_windows.go
-choco                     # 10 hits in  1 file: .github/workflows/debug-matrix.yml
-cjson                     #  2 hits in  1 file: .github/mega-linter-shared.yml
-clangwrap                 #  2 hits in  1 file: .github/workflows/test-ios.yml
 clickhouselint            #  2 hits in  1 file: .golangci.yml
-compatfs                  #  4 hits in  1 file: main_darwin_test.go
+compatfs                  #  6 hits in  1 file: main_darwin_test.go
 COMPATFS                  #  4 hits in  1 file: main_darwin_test.go
 CONFIGFS                  #  2 hits in  1 file: volume/type_linux.go
 configfs                  #  2 hits in  1 file: volume/type_linux.go
@@ -68,10 +47,9 @@ Containedctx              #  2 hits in  1 file: .golangci.yml
 contextcheck              #  2 hits in  1 file: .golangci.yml
 copyloopvar               #  2 hits in  1 file: .golangci.yml
 copystatus                #  6 hits in  1 file: telnet_to_plan9.py
-coreutils                 #  6 hits in  3 files
-covermode                 # 18 hits in  8 files
-coverpkg                  # 18 hits in  8 files
-coverprofile              # 18 hits in  8 files
+covermode                 #  6 hits in  2 files
+coverpkg                  #  6 hits in  2 files
+coverprofile              #  8 hits in  3 files
 cphandle                  #  6 hits in  2 files
 createtemp                # 12 hits in  4 files
 croutine                  #  8 hits in  1 file: golang/syscall/windows/syscall_windows.go
@@ -82,43 +60,38 @@ DACL                      #  6 hits in  1 file: file_windows.go
 dacl                      #  2 hits in  1 file: golang/syscall/windows/types_windows.go
 Dassow                    # 12 hits in  6 files
 davecgh                   #  4 hits in  2 files
-debugf                    # 12 hits in  2 files
+debugf                    #  6 hits in  2 files
 DEBUGFS                   #  2 hits in  1 file: volume/type_linux.go
 debugfs                   #  2 hits in  1 file: volume/type_linux.go
 debugln                   #  4 hits in  1 file: util_test.go
 decorder                  #  2 hits in  1 file: .golangci.yml
+decort                    #  2 hits in  1 file: Makefile
 depguard                  #  6 hits in  1 file: .golangci.yml
 DEVICEMAP                 #  2 hits in  1 file: golang/syscall/windows/types_windows.go
 DEVPTS                    #  2 hits in  1 file: volume/type_linux.go
-DEVSKIM                   #  8 hits in  2 files
-dfltgid                   #  2 hits in  1 file: .github/workflows/test-plan9.yml
-dfltuid                   #  2 hits in  1 file: .github/workflows/test-plan9.yml
+DEVSKIM                   #  2 hits in  1 file: .mega-linter.yml
 diffmatchpatch            #  2 hits in  1 file: cmd/updater/main.go
 diffx                     #  8 hits in  1 file: Makefile
 DISKTREE                  #  2 hits in  1 file: golang/syscall/windows/syscall_windows.go
-dism                      #  2 hits in  1 file: .github/workflows/debug-matrix.yml
-DISM                      #  2 hits in  1 file: .github/workflows/debug-matrix.yml
 distatus                  #  2 hits in  1 file: README.md
 dllname                   #  2 hits in  1 file: golang/syscall/windows/registry/value.go
-dosfstools                #  2 hits in  1 file: .github/workflows/build-root.yml
 drwxr                     #  2 hits in  1 file: format_test.go
 dupl                      #  4 hits in  1 file: .golangci.yml
 dupword                   #  2 hits in  1 file: .golangci.yml
 durationcheck             #  2 hits in  1 file: .golangci.yml
-eabi                      #  2 hits in  1 file: .github/workflows/build-android.yml
 eabuffer                  #  6 hits in  2 files
 ealength                  #  6 hits in  2 files
 ebitengine                #  2 hits in  1 file: README.md
 EFIVARFS                  #  2 hits in  1 file: volume/type_linux.go
 embeddedstructfieldcheck  #  2 hits in  1 file: .golangci.yml
 envrc                     #  2 hits in  1 file: .gitignore
-EPLAN                     #  2 hits in  1 file: errors_plan9.go
+EPLAN                     #  4 hits in  2 files
 errb                      #  6 hits in  1 file: util_test.go
 errchkjson                #  2 hits in  1 file: .golangci.yml
 errname                   #  2 hits in  1 file: .golangci.yml
 errorlint                 #  4 hits in  2 files
-exfatprogs                #  2 hits in  1 file: .github/workflows/build-root.yml
-exhaustruct               #  2 hits in  1 file: .golangci.yml
+EWINDOWS                  #  4 hits in  2 files
+exhaustruct               #  4 hits in  1 file: .golangci.yml
 exptostd                  #  2 hits in  1 file: .golangci.yml
 failretval                #  8 hits in  1 file: golang/syscall/windows/syscall_windows.go
 fatcontext                #  2 hits in  1 file: .golangci.yml
@@ -132,60 +105,55 @@ forbidigo                 #  2 hits in  1 file: .golangci.yml
 forcetypeassert           #  4 hits in  2 files
 fshalt                    #  2 hits in  1 file: telnet_to_plan9.py
 fsnotify                  #  4 hits in  1 file: README.md
-fsprogs                   #  2 hits in  1 file: .github/workflows/build-root.yml
-fsutil                    #  2 hits in  1 file: .github/workflows/debug-matrix.yml
 fumpt                     # 10 hits in  1 file: Makefile
 funcorder                 #  2 hits in  1 file: .golangci.yml
-funlen                    # 10 hits in  4 files
+funlen                    # 12 hits in  5 files
 fuseblk                   #  2 hits in  1 file: volume/filesystem.go
 FUSEBLK                   #  2 hits in  1 file: volume/type_linux.go
 fusectl                   #  2 hits in  1 file: volume/filesystem.go
 fuzzcache                 #  4 hits in  1 file: Makefile
 gcsfuse                   #  2 hits in  1 file: volume/type_linux.go
-ghaction                  #  6 hits in  2 files
 ginkgolinter              #  2 hits in  1 file: .golangci.yml
-gitsubmodule              #  2 hits in  1 file: .github/dependabot.yml
 Glblcnt                   #  2 hits in  1 file: golang/syscall/windows/syscall_windows.go
-goarches                  # 18 hits in  4 files
-GOARCHES                  # 10 hits in  1 file: .github/workflows/build-nocgo.yml
+goarches                  #  8 hits in  1 file: runtime_test.go
 gocheckcompilerdirectives #  2 hits in  1 file: .golangci.yml
 gochecknoglobals          #  2 hits in  1 file: .golangci.yml
 gochecknoinits            #  2 hits in  1 file: .golangci.yml
 gochecksumtype            #  2 hits in  1 file: .golangci.yml
-gocognit                  #  4 hits in  2 files
+gocognit                  #  6 hits in  3 files
 goconst                   #  6 hits in  2 files
-gocritic                  #  8 hits in  3 files
+gocritic                  #  6 hits in  2 files
 gocyclo                   # 12 hits in  4 files
 godir                     # 10 hits in  1 file: download-build-test.sh
 godoc                     #  2 hits in  1 file: .golangci.yml
 godoclint                 #  4 hits in  1 file: .golangci.yml
 godox                     #  2 hits in  1 file: .golangci.yml
-gofmt                     #  2 hits in  1 file: .github/linters/.golangci.yml
+gofmt                     #  2 hits in  1 file: .golangci.yml
 gofrs                     #  2 hits in  1 file: README.md
 gofumpt                   # 12 hits in  2 files
 GOFUMPT                   #  8 hits in  1 file: Makefile
 goheader                  #  2 hits in  1 file: .golangci.yml
+golines                   #  4 hits in  1 file: .golangci.yml
 golint                    #  2 hits in  1 file: .golangci.yml
 gomega                    #  2 hits in  1 file: .golangci.yml
 gomoddirectives           #  2 hits in  1 file: .golangci.yml
 gomodguard                #  6 hits in  1 file: .golangci.yml
-GOOPTS                    # 80 hits in  8 files
+GOOPTS                    # 10 hits in  1 file: download-build-test.sh
 goprintffuncname          #  2 hits in  1 file: .golangci.yml
 gopsutil                  # 14 hits in  7 files
 gopsutil's                #  2 hits in  1 file: volume/mount.go
-gosec                     # 54 hits in 11 files
-gosimple                  #  2 hits in  1 file: .github/linters/.golangci.yml
+gosec                     # 62 hits in 12 files
 gosmopolitan              #  2 hits in  1 file: .golangci.yml
 goupdater                 #  2 hits in  1 file: cmd/updater/main.go
-govet                     # 10 hits in  3 files
+govet                     #  8 hits in  2 files
 govulncheck               # 10 hits in  1 file: Makefile
 gpfs                      #  2 hits in  1 file: volume/filesystem.go
 GPFS                      #  6 hits in  2 files
-gsha                      # 10 hits in  4 files
-gtar                      # 16 hits in  5 files
+gsha                      #  2 hits in  1 file: download-build-test.sh
+gtar                      #  6 hits in  1 file: download-build-test.sh
+honnef                    #  2 hits in  1 file: Makefile
 HOSTFS                    #  4 hits in  1 file: volume/type_linux.go
 hostfs                    #  4 hits in  1 file: volume/type_linux.go
-hostfwd                   #  2 hits in  1 file: .github/workflows/test-plan9.yml
 HUGETLBFS                 #  4 hits in  1 file: volume/type_linux.go
 hugetlbfs                 #  2 hits in  1 file: volume/type_linux.go
 hymkor                    #  2 hits in  1 file: README.md
@@ -194,35 +162,28 @@ idauth                    #  6 hits in  2 files
 impersonationlevel        #  6 hits in  2 files
 importas                  #  2 hits in  1 file: .golangci.yml
 inamedparam               #  2 hits in  1 file: .golangci.yml
-ineffassign               #  4 hits in  2 files
-inetutils                 #  2 hits in  1 file: .github/workflows/test-plan9.yml
+ineffassign               #  2 hits in  1 file: .golangci.yml
 infoed                    #  6 hits in  1 file: dir.go
-innounp                   #  2 hits in  1 file: .github/workflows/debug-matrix.yml
 INOTIFYFS                 #  2 hits in  1 file: volume/type_linux.go
 interfacebloat            #  4 hits in  2 files
 intrange                  #  2 hits in  1 file: .golangci.yml
 Intrange                  #  2 hits in  1 file: .golangci.yml
 iosb                      # 18 hits in  2 files
 iotamixing                #  2 hits in  1 file: .golangci.yml
-iregex                    #  2 hits in  1 file: .github/workflows/debug-matrix.yml
 ireturn                   #  2 hits in  1 file: .golangci.yml
 irthed                    #  2 hits in  1 file: README.md
 Ispare                    #  2 hits in  1 file: fstat_freebsd.go
 JHFS                      # 20 hits in  4 files
-Joblint                   #  4 hits in  1 file: .github/linters/.vale.ini
 jqcmd                     # 10 hits in  1 file: download-build-test.sh
-JSONLINT                  #  2 hits in  1 file: .github/mega-linter-shared.yml
 KAFS                      #  2 hits in  1 file: volume/type_linux.go
 kafs                      #  2 hits in  1 file: volume/type_linux.go
-KICS                      #  4 hits in  2 files
+KICS                      #  2 hits in  1 file: .mega-linter.yml
 kitlog                    #  2 hits in  1 file: .golangci.yml
 klog                      #  2 hits in  1 file: .golangci.yml
-lessmsi                   #  2 hits in  1 file: .github/workflows/debug-matrix.yml
 LMMM                      #  2 hits in  1 file: cmd/updater/main.go
 lmshare                   #  2 hits in  1 file: golang/syscall/windows/syscall_windows.go
 LNNN                      #  4 hits in  1 file: cmd/updater/main.go
 loggercheck               #  2 hits in  1 file: .golangci.yml
-logicaldisk               #  2 hits in  1 file: .github/workflows/debug-matrix.yml
 logr                      #  2 hits in  1 file: .golangci.yml
 longdst                   #  4 hits in  1 file: rename_windows.go
 longsrc                   #  4 hits in  1 file: rename_windows.go
@@ -234,16 +195,14 @@ maintidx                  #  2 hits in  1 file: .golangci.yml
 Maintidx                  #  2 hits in  1 file: .golangci.yml
 makezero                  #  2 hits in  1 file: .golangci.yml
 mattn                     #  6 hits in  2 files
-Mattraks                  #  4 hits in  1 file: .github/workflows/clean-logs.yml
 maxiumum                  #  4 hits in  1 file: volume/filesystem.go
-Minoru                    #  6 hits in  2 files
 Mkdirall                  #  2 hits in  1 file: README.md
 mkdirtemp                 # 12 hits in  4 files
 mkerrors                  #  2 hits in  1 file: golang/syscall/windows/syscall_windows.go
 modadvapi                 # 30 hits in  3 files
 modbcryptprimitives       #  4 hits in  1 file: golang/syscall/windows/zsyscall_windows.go
 modcache                  #  4 hits in  1 file: Makefile
-modfile                   #  4 hits in  2 files
+modfile                   #  2 hits in  1 file: Makefile
 modiphlpapi               #  4 hits in  1 file: golang/syscall/windows/zsyscall_windows.go
 modkernel                 # 24 hits in  4 files
 modnetapi                 # 10 hits in  1 file: golang/syscall/windows/zsyscall_windows.go
@@ -251,10 +210,7 @@ modntdll                  # 10 hits in  1 file: golang/syscall/windows/zsyscall_
 modpsapi                  #  4 hits in  1 file: golang/syscall/windows/zsyscall_windows.go
 moduserenv                #  8 hits in  1 file: golang/syscall/windows/zsyscall_windows.go
 modws                     #  8 hits in  1 file: golang/syscall/windows/zsyscall_windows.go
-mountdir                  # 10 hits in  1 file: .github/workflows/test-plan9.yml
-mountvol                  #  2 hits in  1 file: .github/workflows/debug-matrix.yml
 MQUEUE                    #  4 hits in  1 file: volume/type_linux.go
-msixbundle                #  6 hits in  1 file: .github/workflows/debug-matrix.yml
 musttag                   #  2 hits in  1 file: .golangci.yml
 mvdan                     #  4 hits in  1 file: Makefile
 nakedret                  #  2 hits in  1 file: .golangci.yml
@@ -263,7 +219,7 @@ namep                     #  6 hits in  1 file: golang/golang_windows.go
 natefinch                 # 14 hits in  7 files
 NERR                      #  4 hits in  1 file: golang/syscall/windows/security_windows.go
 nestif                    #  4 hits in  2 files
-netapi                    # 12 hits in  3 files
+netapi                    # 14 hits in  4 files
 neterr                    # 20 hits in  3 files
 NETRESET                  #  2 hits in  1 file: golang/syscall/windows/types_windows.go
 newk                      #  2 hits in  1 file: golang/syscall/windows/registry/key.go
@@ -272,16 +228,14 @@ nilerr                    #  4 hits in  2 files
 nilnesserr                #  2 hits in  1 file: .golangci.yml
 nilnil                    #  2 hits in  1 file: .golangci.yml
 nlreturn                  #  2 hits in  1 file: .golangci.yml
-NNTFS                     #  2 hits in  1 file: .github/workflows/debug-matrix.yml
-noaudio                   #  2 hits in  1 file: .github/workflows/test-android.yml
 nobrowse                  #  2 hits in  1 file: main_darwin_test.go
 nocheckptr                #  8 hits in  1 file: golang/syscall/windows/security_windows.go
 noctx                     #  4 hits in  1 file: .golangci.yml
 NODEL                     #  4 hits in  2 files
 noinlineerr               #  4 hits in  1 file: .golangci.yml
 nolang                    #  2 hits in  1 file: stat.go
-nolint                    # 184 hits in 37 files
-nolintlint                # 14 hits in  4 files
+nolint                    # 184 hits in 39 files
+nolintlint                # 20 hits in  6 files
 NONALERT                  #  2 hits in  1 file: golang/syscall/windows/types_windows.go
 nonamedreturns            #  2 hits in  1 file: .golangci.yml
 NOROATTR                  #  4 hits in  1 file: CHANGELOG.md
@@ -294,7 +248,6 @@ NTSTATUS                  #  2 hits in  1 file: golang/syscall/windows/syscall_w
 ntstatus                  # 20 hits in  2 files
 numcpus                   #  2 hits in  1 file: README.md
 nwchar                    #  6 hits in  2 files
-OEXFAT                    #  2 hits in  1 file: .github/workflows/debug-matrix.yml
 oldpath                   # 16 hits in  4 files
 openasself                #  6 hits in  2 files
 OPENIF                    #  2 hits in  1 file: golang/syscall/windows/types_windows.go
@@ -312,12 +265,12 @@ Partitionl                #  4 hits in  1 file: cmd/demo/main.go
 pdir                      # 10 hits in  1 file: golang/syscall/windows/registry/value.go
 perfsprint                #  2 hits in  1 file: .golangci.yml
 permtest                  #  2 hits in  1 file: cmd/hasperms/main.go
-PFAT                      #  2 hits in  1 file: .github/workflows/debug-matrix.yml
 PIPEFS                    #  4 hits in  1 file: volume/type_linux.go
 Pipefs                    #  2 hits in  1 file: volume/type_linux.go
 pipefs                    #  2 hits in  1 file: volume/type_linux.go
-pkgs                      #  2 hits in  1 file: .github/workflows/debug-matrix.yml
-POSIXID                   # 24 hits in  4 files
+POSIXID                   # 36 hits in  5 files
+POSIXSID                  #  8 hits in  1 file: stat_posix_windows.go
+POSIXUID                  #  2 hits in  1 file: sid_mapping_windows_test.go
 predeclared               #  4 hits in  1 file: .golangci.yml
 prevstate                 # 10 hits in  2 files
 Proccnt                   #  2 hits in  1 file: golang/syscall/windows/syscall_windows.go
@@ -327,46 +280,33 @@ protinfo                  #  6 hits in  2 files
 protogetter               #  2 hits in  1 file: .golangci.yml
 pstore                    #  2 hits in  1 file: volume/type_linux.go
 PSTOREFS                  #  2 hits in  1 file: volume/type_linux.go
-pullrequest               # 10 hits in  1 file: .github/workflows/clean-logs.yml
 purego                    #  2 hits in  1 file: README.md
-pylints                   #  2 hits in  1 file: .github/linters/.pylintrc
-pyversion                 #  4 hits in  1 file: .github/workflows/debug-matrix.yml
-QFAT                      #  2 hits in  1 file: .github/workflows/debug-matrix.yml
 RAMDISK                   #  4 hits in  2 files
 Ramdisk                   # 18 hits in  3 files
 RAMFS                     #  2 hits in  1 file: volume/type_linux.go
 ramfs                     #  2 hits in  1 file: volume/type_linux.go
-rcfile                    #  2 hits in  1 file: .github/linters/.pylintrc
-reactivecircus            #  2 hits in  1 file: .github/workflows/test-android.yml
 READMODE                  #  4 hits in  1 file: golang/syscall/windows/syscall_windows.go
 recvcheck                 #  2 hits in  1 file: .golangci.yml
 Recvq                     #  2 hits in  1 file: fstat_freebsd.go
 regerrno                  # 20 hits in  2 files
-regextype                 #  2 hits in  1 file: .github/workflows/debug-matrix.yml
-reiserfs                  # 10 hits in  3 files
-reiserfsprogs             #  2 hits in  1 file: .github/workflows/build-root.yml
+reiserfs                  #  8 hits in  2 files
 removeall                 #  2 hits in  1 file: golang/golang_windows.go
 Renice                    # 42 hits in  8 files
 renice                    #  8 hits in  2 files
 returnlen                 # 10 hits in  2 files
 rowserrcheck              #  2 hits in  1 file: .golangci.yml
-RREFS                     #  2 hits in  1 file: .github/workflows/debug-matrix.yml
 rumpelstilzchen           #  2 hits in  1 file: dir_test.go
 rwxr                      #  2 hits in  1 file: README.md
 rwxrwxrwx                 #  8 hits in  1 file: globals_test.go
 scanmerge                 #  2 hits in  1 file: cmd/updater/main.go
 sdassow                   # 12 hits in  6 files
 Sddl                      #  2 hits in  1 file: README.md
-sdkmanager                #  6 hits in  1 file: .github/workflows/build-android.yml
 SECURITYFS                #  2 hits in  1 file: volume/type_linux.go
 securityfs                #  2 hits in  1 file: volume/type_linux.go
-Sekine                    #  6 hits in  2 files
 Sendq                     #  2 hits in  1 file: fstat_freebsd.go
 sergi                     #  2 hits in  1 file: cmd/updater/main.go
 sharemode                 # 14 hits in  2 files
 shirou                    # 14 hits in  7 files
-showmanual                #  2 hits in  1 file: .github/workflows/debug-matrix.yml
-simctl                    # 10 hits in  1 file: .github/workflows/test-ios.yml
 sloglint                  #  2 hits in  1 file: .golangci.yml
 SNAPMODULE                #  4 hits in  1 file: golang/syscall/windows/syscall_windows.go
 snippetted                #  2 hits in  1 file: cmd/updater/main.go
@@ -378,13 +318,11 @@ sqlclosecheck             #  2 hits in  1 file: .golangci.yml
 sqlx                      #  2 hits in  1 file: .golangci.yml
 sshfs                     #  2 hits in  1 file: volume/type_linux.go
 STATFIXLEN                #  2 hits in  1 file: rename_plan9.go
-stefanzweifel             #  4 hits in  2 files
 stretchr                  #  2 hits in  1 file: .golangci.yml
 Structsize                #  4 hits in  1 file: fstat_freebsd.go
 Suballocation             #  6 hits in  1 file: volume/filesystem.go
 subauthorities            #  8 hits in  2 files
 Surw                      #  2 hits in  1 file: format_test.go
-swiftshader               #  2 hits in  1 file: .github/workflows/test-android.yml
 Symln                     #  2 hits in  1 file: README.md
 SYSFS                     #  2 hits in  1 file: volume/type_linux.go
 sysfs                     #  4 hits in  1 file: volume/type_linux.go
@@ -406,17 +344,12 @@ Tokenprimarygroup         #  2 hits in  1 file: file_windows.go
 Tokenprivileges           #  2 hits in  1 file: file_windows.go
 TOKENRING                 #  2 hits in  1 file: golang/syscall/windows/syscall_windows.go
 Tokenuser                 #  2 hits in  1 file: file_windows.go
-toolchaintrace            #  4 hits in  2 files
 Toolhelp                  #  2 hits in  1 file: golang/syscall/windows/syscall_windows.go
 tparallel                 #  2 hits in  1 file: .golangci.yml
 Tparallel                 #  2 hits in  1 file: .golangci.yml
 TRACEFS                   #  2 hits in  1 file: volume/type_linux.go
 tracefs                   #  2 hits in  1 file: volume/type_linux.go
-TSQLLINT                  #  2 hits in  1 file: .github/mega-linter-shared.yml
 tzres                     #  4 hits in  1 file: golang/syscall/windows/registry/value.go
-udevadm                   #  4 hits in  1 file: .github/workflows/test-android.yml
-UDID                      #  8 hits in  1 file: .github/workflows/test-ios.yml
-udid                      #  2 hits in  1 file: .github/workflows/test-ios.yml
 unconvert                 # 26 hits in  6 files
 unparam                   #  2 hits in  1 file: .golangci.yml
 Unpconn                   #  2 hits in  1 file: fstat_freebsd.go
@@ -426,7 +359,6 @@ Untarring                 #  2 hits in  1 file: download-build-test.sh
 Updateable                #  6 hits in  1 file: volume/filesystem.go
 USBDEVICE                 #  2 hits in  1 file: volume/type_linux.go
 userenv                   #  8 hits in  3 files
-usesh                     # 12 hits in  6 files
 usestdlibvars             #  2 hits in  1 file: .golangci.yml
 usetesting                #  2 hits in  1 file: .golangci.yml
 usize                     # 10 hits in  1 file: format.go
@@ -434,20 +366,16 @@ valtype                   # 16 hits in  3 files
 varnamelen                #  6 hits in  1 file: .golangci.yml
 vfat                      # 10 hits in  2 files
 VFAT                      #  2 hits in  1 file: volume/filesystem.go
-vhdfile                   # 20 hits in  2 files
+vhdfile                   # 10 hits in  1 file: create-vhdx.ps1
 vhds                      # 10 hits in  1 file: remove-vhdx.ps1
 Virtuozzo                 #  2 hits in  1 file: volume/type_linux.go
-vmactions                 # 12 hits in  6 files
 VMHGFS                    #  2 hits in  1 file: volume/type_linux.go
 volname                   # 10 hits in  1 file: main_darwin_test.go
 VZFS                      #  2 hits in  1 file: volume/type_linux.go
 Wasitime                  #  2 hits in  1 file: CHANGELOG.md
-WASMTIME                  #  4 hits in  1 file: .github/workflows/test-wasi.yml
-wasmtime                  #  6 hits in  2 files
+wasmtime                  #  4 hits in  1 file: CHANGELOG.md
 wastedassign              #  2 hits in  1 file: .golangci.yml
 WDAC                      #  6 hits in  2 files
-wekyb                     #  2 hits in  1 file: .github/workflows/debug-matrix.yml
-winget                    # 10 hits in  1 file: .github/workflows/debug-matrix.yml
 wrapcheck                 #  8 hits in  1 file: .golangci.yml
 WSAEINVAL                 #  2 hits in  1 file: golang/syscall/windows/syscall_windows.go
 WSAEMSGSIZE               #  2 hits in  1 file: golang/syscall/windows/syscall_windows.go
@@ -456,16 +384,10 @@ WSAID                     # 10 hits in  1 file: golang/syscall/windows/syscall_w
 WSARECVMSG                #  6 hits in  1 file: golang/syscall/windows/syscall_windows.go
 WSASENDMSG                #  6 hits in  1 file: golang/syscall/windows/syscall_windows.go
 WSLIs                     #  2 hits in  1 file: wsl_test.go
-xcrun                     # 10 hits in  1 file: .github/workflows/test-ios.yml
 XENFS                     #  2 hits in  1 file: volume/type_linux.go
-xfsprogs                  #  2 hits in  1 file: .github/workflows/build-root.yml
-xlarge                    # 16 hits in  3 files
 zerolog                   #  2 hits in  1 file: .golangci.yml
 zerologlint               #  2 hits in  1 file: .golangci.yml
 zram                      #  2 hits in  1 file: volume/type_linux.go
-# acifani                  :  4 hits in  2 files
-#   .github/workflows/test-tinygo.yml: 2 hits
-#   .github/workflows/test-wasi.yml: 2 hits
 # adrg                     :  4 hits in  2 files
 #   cmd/updater/main.go: 2 hits
 #   README.md: 2 hits
@@ -476,69 +398,37 @@ zram                      #  2 hits in  1 file: volume/type_linux.go
 #   golang/syscall/windows/syscall_windows.go: 6 hits
 #   golang/syscall/windows/zsyscall_windows.go: 2 hits
 #   stat_posix_windows.go: 2 hits
-# ANYVM                    :  4 hits in  1 file
-#   .github/workflows/test-plan9.yml: 4 hits
-# anyvm                    : 10 hits in  1 file
-#   .github/workflows/test-plan9.yml: 10 hits
+# APFSX                    :  4 hits in  1 file
+#   main_darwin_test.go: 4 hits
 # arangodb                 :  2 hits in  1 file
 #   .golangci.yml: 2 hits
 # arangolint               :  2 hits in  1 file
 #   .golangci.yml: 2 hits
-# archiver                 :  4 hits in  2 files
-#   .github/workflows/test-illumos.yml: 2 hits
-#   .github/workflows/test-solaris.yml: 2 hits
-# armv                     :  2 hits in  1 file
-#   .github/workflows/build-android.yml: 2 hits
-# artipacked               :  4 hits in  2 files
-#   .github/linters/zizmor.yml: 2 hits
-#   .github/workflows/mega-linter.yml: 2 hits
 # asasalint                :  2 hits in  1 file
 #   .golangci.yml: 2 hits
 # asciicheck               :  2 hits in  1 file
 #   .golangci.yml: 2 hits
-# asciichr                 :  4 hits in  1 file
-#   .editorconfig: 4 hits
-# Autobuild                :  6 hits in  1 file
-#   .github/workflows/codeql.yml: 6 hits
-# autobuild                :  2 hits in  1 file
-#   .github/workflows/codeql.yml: 2 hits
-# bbwe                     :  2 hits in  1 file
-#   .github/workflows/debug-matrix.yml: 2 hits
 # bcryptprimitives         :  4 hits in  2 files
 #   golang/syscall/windows/syscall_windows.go: 2 hits
 #   golang/syscall/windows/zsyscall_windows.go: 2 hits
-# BETTERLEAKS              :  2 hits in  1 file
-#   .github/mega-linter-shared.yml: 2 hits
 # bidichk                  :  2 hits in  1 file
 #   .golangci.yml: 2 hits
-# BINARYEN                 :  8 hits in  2 files
-#   .github/workflows/test-tinygo.yml: 4 hits
-#   .github/workflows/test-wasi.yml: 4 hits
-# binaryen                 :  8 hits in  3 files
-#   .github/workflows/test-tinygo.yml: 2 hits
-#   .github/workflows/test-wasi.yml: 2 hits
+# binaryen                 :  4 hits in  1 file
 #   CHANGELOG.md: 4 hits
 # BINFMTFS                 :  2 hits in  1 file
 #   volume/type_linux.go: 2 hits
-# bldtest                  : 16 hits in  3 files
-#   .github/workflows/build-matrix.yml: 4 hits
-#   .github/workflows/build.yml: 6 hits
+# bldtest                  :  6 hits in  1 file
 #   Makefile: 6 hits
 # bodyclose                :  2 hits in  1 file
 #   .golangci.yml: 2 hits
-# bootstatus               :  2 hits in  1 file
-#   .github/workflows/test-ios.yml: 2 hits
-# btrfs                    : 14 hits in  4 files
-#   .github/workflows/build-root.yml: 4 hits
-#   main_linux_test.go: 6 hits
-#   partitiontype.go: 2 hits
-#   volume/filesystem.go: 2 hits
 # Btrfs                    : 14 hits in  3 files
 #   main_linux_test.go: 2 hits
 #   README.md: 2 hits
 #   volume/filesystem.go: 10 hits
-# bytecodealliance         :  2 hits in  1 file
-#   .github/workflows/test-wasi.yml: 2 hits
+# btrfs                    : 10 hits in  3 files
+#   main_linux_test.go: 6 hits
+#   partitiontype.go: 2 hits
+#   volume/filesystem.go: 2 hits
 # canonicalheader          :  2 hits in  1 file
 #   .golangci.yml: 2 hits
 # Canonicalheader          :  2 hits in  1 file
@@ -553,20 +443,12 @@ zram                      #  2 hits in  1 file: volume/type_linux.go
 # CDROM                    :  4 hits in  2 files
 #   debug/consts/consts.go: 2 hits
 #   volume/type_windows.go: 2 hits
-# CHECKMAKE                :  2 hits in  1 file
-#   .github/mega-linter-shared.yml: 2 hits
 # checkptr                 :  4 hits in  1 file
 #   golang/syscall/windows/security_windows.go: 4 hits
-# choco                    : 10 hits in  1 file
-#   .github/workflows/debug-matrix.yml: 10 hits
-# cjson                    :  2 hits in  1 file
-#   .github/mega-linter-shared.yml: 2 hits
-# clangwrap                :  2 hits in  1 file
-#   .github/workflows/test-ios.yml: 2 hits
 # clickhouselint           :  2 hits in  1 file
 #   .golangci.yml: 2 hits
-# compatfs                 :  4 hits in  1 file
-#   main_darwin_test.go: 4 hits
+# compatfs                 :  6 hits in  1 file
+#   main_darwin_test.go: 6 hits
 # COMPATFS                 :  4 hits in  1 file
 #   main_darwin_test.go: 4 hits
 # CONFIGFS                 :  2 hits in  1 file
@@ -587,34 +469,13 @@ zram                      #  2 hits in  1 file: volume/type_linux.go
 #   .golangci.yml: 2 hits
 # copystatus               :  6 hits in  1 file
 #   telnet_to_plan9.py: 6 hits
-# coreutils                :  6 hits in  3 files
-#   .github/workflows/test-dragonflybsd.yml: 2 hits
-#   .github/workflows/test-netbsd.yml: 2 hits
-#   .github/workflows/test-openbsd.yml: 2 hits
-# covermode                : 18 hits in  8 files
-#   .github/workflows/test-android.yml: 2 hits
-#   .github/workflows/test-ios.yml: 2 hits
-#   .github/workflows/test-js.yml: 2 hits
-#   .github/workflows/test-plan9.yml: 2 hits
-#   .github/workflows/test-tiny.yml: 2 hits
-#   .github/workflows/test-wasi.yml: 2 hits
+# covermode                :  6 hits in  2 files
 #   download-build-test.sh: 4 hits
 #   Makefile: 2 hits
-# coverpkg                 : 18 hits in  8 files
-#   .github/workflows/test-android.yml: 2 hits
-#   .github/workflows/test-ios.yml: 2 hits
-#   .github/workflows/test-js.yml: 2 hits
-#   .github/workflows/test-plan9.yml: 2 hits
-#   .github/workflows/test-tiny.yml: 2 hits
-#   .github/workflows/test-wasi.yml: 2 hits
+# coverpkg                 :  6 hits in  2 files
 #   download-build-test.sh: 4 hits
 #   Makefile: 2 hits
-# coverprofile             : 18 hits in  8 files
-#   .github/workflows/test-android.yml: 2 hits
-#   .github/workflows/test-ios.yml: 2 hits
-#   .github/workflows/test-js.yml: 2 hits
-#   .github/workflows/test-tiny.yml: 2 hits
-#   .github/workflows/test-wasi.yml: 2 hits
+# coverprofile             :  8 hits in  3 files
 #   download-build-test.sh: 4 hits
 #   Makefile: 2 hits
 #   telnet_to_plan9.py: 2 hits
@@ -650,8 +511,8 @@ zram                      #  2 hits in  1 file: volume/type_linux.go
 # davecgh                  :  4 hits in  2 files
 #   main_test.go: 2 hits
 #   main_windows_test.go: 2 hits
-# debugf                   : 12 hits in  2 files
-#   file_windows_test.go: 10 hits
+# debugf                   :  6 hits in  2 files
+#   file_windows_test.go: 4 hits
 #   util_test.go: 2 hits
 # DEBUGFS                  :  2 hits in  1 file
 #   volume/type_linux.go: 2 hits
@@ -661,35 +522,26 @@ zram                      #  2 hits in  1 file: volume/type_linux.go
 #   util_test.go: 4 hits
 # decorder                 :  2 hits in  1 file
 #   .golangci.yml: 2 hits
+# decort                   :  2 hits in  1 file
+#   Makefile: 2 hits
 # depguard                 :  6 hits in  1 file
 #   .golangci.yml: 6 hits
 # DEVICEMAP                :  2 hits in  1 file
 #   golang/syscall/windows/types_windows.go: 2 hits
 # DEVPTS                   :  2 hits in  1 file
 #   volume/type_linux.go: 2 hits
-# DEVSKIM                  :  8 hits in  2 files
-#   .github/mega-linter-shared.yml: 6 hits
+# DEVSKIM                  :  2 hits in  1 file
 #   .mega-linter.yml: 2 hits
-# dfltgid                  :  2 hits in  1 file
-#   .github/workflows/test-plan9.yml: 2 hits
-# dfltuid                  :  2 hits in  1 file
-#   .github/workflows/test-plan9.yml: 2 hits
 # diffmatchpatch           :  2 hits in  1 file
 #   cmd/updater/main.go: 2 hits
 # diffx                    :  8 hits in  1 file
 #   Makefile: 8 hits
 # DISKTREE                 :  2 hits in  1 file
 #   golang/syscall/windows/syscall_windows.go: 2 hits
-# dism                     :  2 hits in  1 file
-#   .github/workflows/debug-matrix.yml: 2 hits
-# DISM                     :  2 hits in  1 file
-#   .github/workflows/debug-matrix.yml: 2 hits
 # distatus                 :  2 hits in  1 file
 #   README.md: 2 hits
 # dllname                  :  2 hits in  1 file
 #   golang/syscall/windows/registry/value.go: 2 hits
-# dosfstools               :  2 hits in  1 file
-#   .github/workflows/build-root.yml: 2 hits
 # drwxr                    :  2 hits in  1 file
 #   format_test.go: 2 hits
 # dupl                     :  4 hits in  1 file
@@ -698,8 +550,6 @@ zram                      #  2 hits in  1 file: volume/type_linux.go
 #   .golangci.yml: 2 hits
 # durationcheck            :  2 hits in  1 file
 #   .golangci.yml: 2 hits
-# eabi                     :  2 hits in  1 file
-#   .github/workflows/build-android.yml: 2 hits
 # eabuffer                 :  6 hits in  2 files
 #   golang/syscall/windows/syscall_windows.go: 2 hits
 #   golang/syscall/windows/zsyscall_windows.go: 4 hits
@@ -714,8 +564,9 @@ zram                      #  2 hits in  1 file: volume/type_linux.go
 #   .golangci.yml: 2 hits
 # envrc                    :  2 hits in  1 file
 #   .gitignore: 2 hits
-# EPLAN                    :  2 hits in  1 file
+# EPLAN                    :  4 hits in  2 files
 #   errors_plan9.go: 2 hits
+#   errors_plan9_test.go: 2 hits
 # errb                     :  6 hits in  1 file
 #   util_test.go: 6 hits
 # errchkjson               :  2 hits in  1 file
@@ -725,10 +576,11 @@ zram                      #  2 hits in  1 file: volume/type_linux.go
 # errorlint                :  4 hits in  2 files
 #   .golangci.yml: 2 hits
 #   stat_acls_windows.go: 2 hits
-# exfatprogs               :  2 hits in  1 file
-#   .github/workflows/build-root.yml: 2 hits
-# exhaustruct              :  2 hits in  1 file
-#   .golangci.yml: 2 hits
+# EWINDOWS                 :  4 hits in  2 files
+#   errors_windows.go: 2 hits
+#   errors_windows_test.go: 2 hits
+# exhaustruct              :  4 hits in  1 file
+#   .golangci.yml: 4 hits
 # exptostd                 :  2 hits in  1 file
 #   .golangci.yml: 2 hits
 # failretval               :  8 hits in  1 file
@@ -758,16 +610,13 @@ zram                      #  2 hits in  1 file: volume/type_linux.go
 #   telnet_to_plan9.py: 2 hits
 # fsnotify                 :  4 hits in  1 file
 #   README.md: 4 hits
-# fsprogs                  :  2 hits in  1 file
-#   .github/workflows/build-root.yml: 2 hits
-# fsutil                   :  2 hits in  1 file
-#   .github/workflows/debug-matrix.yml: 2 hits
 # fumpt                    : 10 hits in  1 file
 #   Makefile: 10 hits
 # funcorder                :  2 hits in  1 file
 #   .golangci.yml: 2 hits
-# funlen                   : 10 hits in  4 files
+# funlen                   : 12 hits in  5 files
 #   .golangci.yml: 4 hits
+#   main_darwin_test.go: 2 hits
 #   main_linux_test.go: 2 hits
 #   volume/filesystem.go: 2 hits
 #   writereader.go: 2 hits
@@ -781,22 +630,12 @@ zram                      #  2 hits in  1 file: volume/type_linux.go
 #   Makefile: 4 hits
 # gcsfuse                  :  2 hits in  1 file
 #   volume/type_linux.go: 2 hits
-# ghaction                 :  6 hits in  2 files
-#   .github/linters/zizmor.yml: 2 hits
-#   .github/workflows/clean-logs.yml: 4 hits
 # ginkgolinter             :  2 hits in  1 file
 #   .golangci.yml: 2 hits
-# gitsubmodule             :  2 hits in  1 file
-#   .github/dependabot.yml: 2 hits
 # Glblcnt                  :  2 hits in  1 file
 #   golang/syscall/windows/syscall_windows.go: 2 hits
-# goarches                 : 18 hits in  4 files
-#   .github/workflows/build-all.yml: 2 hits
-#   .github/workflows/build-most.yml: 2 hits
-#   .github/workflows/build-nocgo.yml: 6 hits
+# goarches                 :  8 hits in  1 file
 #   runtime_test.go: 8 hits
-# GOARCHES                 : 10 hits in  1 file
-#   .github/workflows/build-nocgo.yml: 10 hits
 # gocheckcompilerdirectives:  2 hits in  1 file
 #   .golangci.yml: 2 hits
 # gochecknoglobals         :  2 hits in  1 file
@@ -805,14 +644,14 @@ zram                      #  2 hits in  1 file: volume/type_linux.go
 #   .golangci.yml: 2 hits
 # gochecksumtype           :  2 hits in  1 file
 #   .golangci.yml: 2 hits
-# gocognit                 :  4 hits in  2 files
+# gocognit                 :  6 hits in  3 files
 #   .golangci.yml: 2 hits
 #   cmd/updater/main.go: 2 hits
+#   main_darwin_test.go: 2 hits
 # goconst                  :  6 hits in  2 files
 #   .golangci.yml: 4 hits
 #   cmd/probe/main.go: 2 hits
-# gocritic                 :  8 hits in  3 files
-#   .github/linters/.golangci.yml: 2 hits
+# gocritic                 :  6 hits in  2 files
 #   .golangci.yml: 2 hits
 #   cmd/demo/main.go: 4 hits
 # gocyclo                  : 12 hits in  4 files
@@ -829,7 +668,7 @@ zram                      #  2 hits in  1 file: volume/type_linux.go
 # godox                    :  2 hits in  1 file
 #   .golangci.yml: 2 hits
 # gofmt                    :  2 hits in  1 file
-#   .github/linters/.golangci.yml: 2 hits
+#   .golangci.yml: 2 hits
 # gofrs                    :  2 hits in  1 file
 #   README.md: 2 hits
 # gofumpt                  : 12 hits in  2 files
@@ -839,6 +678,8 @@ zram                      #  2 hits in  1 file: volume/type_linux.go
 #   Makefile: 8 hits
 # goheader                 :  2 hits in  1 file
 #   .golangci.yml: 2 hits
+# golines                  :  4 hits in  1 file
+#   .golangci.yml: 4 hits
 # golint                   :  2 hits in  1 file
 #   .golangci.yml: 2 hits
 # gomega                   :  2 hits in  1 file
@@ -847,14 +688,7 @@ zram                      #  2 hits in  1 file: volume/type_linux.go
 #   .golangci.yml: 2 hits
 # gomodguard               :  6 hits in  1 file
 #   .golangci.yml: 6 hits
-# GOOPTS                   : 80 hits in  8 files
-#   .github/workflows/test-all-bsds.yml: 10 hits
-#   .github/workflows/test-dragonflybsd.yml: 10 hits
-#   .github/workflows/test-freebsd.yml: 10 hits
-#   .github/workflows/test-illumos.yml: 10 hits
-#   .github/workflows/test-netbsd.yml: 10 hits
-#   .github/workflows/test-openbsd.yml: 10 hits
-#   .github/workflows/test-solaris.yml: 10 hits
+# GOOPTS                   : 10 hits in  1 file
 #   download-build-test.sh: 10 hits
 # goprintffuncname         :  2 hits in  1 file
 #   .golangci.yml: 2 hits
@@ -868,7 +702,7 @@ zram                      #  2 hits in  1 file: volume/type_linux.go
 #   volume/volume_unix.go: 2 hits
 # gopsutil's               :  2 hits in  1 file
 #   volume/mount.go: 2 hits
-# gosec                    : 54 hits in 11 files
+# gosec                    : 62 hits in 12 files
 #   .golangci.yml: 4 hits
 #   cmd/hasperms/main.go: 4 hits
 #   cmd/probe/main.go: 10 hits
@@ -878,16 +712,14 @@ zram                      #  2 hits in  1 file: volume/type_linux.go
 #   stat_acls_windows.go: 6 hits
 #   stat_unix_stat.go: 4 hits
 #   stat_wasip1.go: 4 hits
+#   umask_unix.go: 8 hits
 #   umask_windows.go: 2 hits
 #   volume/type_linux.go: 2 hits
-# gosimple                 :  2 hits in  1 file
-#   .github/linters/.golangci.yml: 2 hits
 # gosmopolitan             :  2 hits in  1 file
 #   .golangci.yml: 2 hits
 # goupdater                :  2 hits in  1 file
 #   cmd/updater/main.go: 2 hits
-# govet                    : 10 hits in  3 files
-#   .github/linters/.golangci.yml: 2 hits
+# govet                    :  8 hits in  2 files
 #   .golangci.yml: 6 hits
 #   stat_acls_windows.go: 2 hits
 # govulncheck              : 10 hits in  1 file
@@ -897,23 +729,16 @@ zram                      #  2 hits in  1 file: volume/type_linux.go
 # GPFS                     :  6 hits in  2 files
 #   volume/filesystem.go: 2 hits
 #   volume/type_linux.go: 4 hits
-# gsha                     : 10 hits in  4 files
-#   .github/workflows/test-dragonflybsd.yml: 2 hits
-#   .github/workflows/test-netbsd.yml: 4 hits
-#   .github/workflows/test-openbsd.yml: 2 hits
+# gsha                     :  2 hits in  1 file
 #   download-build-test.sh: 2 hits
-# gtar                     : 16 hits in  5 files
-#   .github/workflows/test-dragonflybsd.yml: 2 hits
-#   .github/workflows/test-freebsd.yml: 2 hits
-#   .github/workflows/test-netbsd.yml: 4 hits
-#   .github/workflows/test-openbsd.yml: 2 hits
+# gtar                     :  6 hits in  1 file
 #   download-build-test.sh: 6 hits
+# honnef                   :  2 hits in  1 file
+#   Makefile: 2 hits
 # HOSTFS                   :  4 hits in  1 file
 #   volume/type_linux.go: 4 hits
 # hostfs                   :  4 hits in  1 file
 #   volume/type_linux.go: 4 hits
-# hostfwd                  :  2 hits in  1 file
-#   .github/workflows/test-plan9.yml: 2 hits
 # HUGETLBFS                :  4 hits in  1 file
 #   volume/type_linux.go: 4 hits
 # hugetlbfs                :  2 hits in  1 file
@@ -932,15 +757,10 @@ zram                      #  2 hits in  1 file: volume/type_linux.go
 #   .golangci.yml: 2 hits
 # inamedparam              :  2 hits in  1 file
 #   .golangci.yml: 2 hits
-# ineffassign              :  4 hits in  2 files
-#   .github/linters/.golangci.yml: 2 hits
+# ineffassign              :  2 hits in  1 file
 #   .golangci.yml: 2 hits
-# inetutils                :  2 hits in  1 file
-#   .github/workflows/test-plan9.yml: 2 hits
 # infoed                   :  6 hits in  1 file
 #   dir.go: 6 hits
-# innounp                  :  2 hits in  1 file
-#   .github/workflows/debug-matrix.yml: 2 hits
 # INOTIFYFS                :  2 hits in  1 file
 #   volume/type_linux.go: 2 hits
 # interfacebloat           :  4 hits in  2 files
@@ -955,8 +775,6 @@ zram                      #  2 hits in  1 file: volume/type_linux.go
 #   golang/syscall/windows/zsyscall_windows.go: 10 hits
 # iotamixing               :  2 hits in  1 file
 #   .golangci.yml: 2 hits
-# iregex                   :  2 hits in  1 file
-#   .github/workflows/debug-matrix.yml: 2 hits
 # ireturn                  :  2 hits in  1 file
 #   .golangci.yml: 2 hits
 # irthed                   :  2 hits in  1 file
@@ -968,25 +786,18 @@ zram                      #  2 hits in  1 file: volume/type_linux.go
 #   main_darwin_test.go: 8 hits
 #   README.md: 4 hits
 #   volume/filesystem.go: 4 hits
-# Joblint                  :  4 hits in  1 file
-#   .github/linters/.vale.ini: 4 hits
 # jqcmd                    : 10 hits in  1 file
 #   download-build-test.sh: 10 hits
-# JSONLINT                 :  2 hits in  1 file
-#   .github/mega-linter-shared.yml: 2 hits
 # KAFS                     :  2 hits in  1 file
 #   volume/type_linux.go: 2 hits
 # kafs                     :  2 hits in  1 file
 #   volume/type_linux.go: 2 hits
-# KICS                     :  4 hits in  2 files
-#   .github/mega-linter-shared.yml: 2 hits
+# KICS                     :  2 hits in  1 file
 #   .mega-linter.yml: 2 hits
 # kitlog                   :  2 hits in  1 file
 #   .golangci.yml: 2 hits
 # klog                     :  2 hits in  1 file
 #   .golangci.yml: 2 hits
-# lessmsi                  :  2 hits in  1 file
-#   .github/workflows/debug-matrix.yml: 2 hits
 # LMMM                     :  2 hits in  1 file
 #   cmd/updater/main.go: 2 hits
 # lmshare                  :  2 hits in  1 file
@@ -995,8 +806,6 @@ zram                      #  2 hits in  1 file: volume/type_linux.go
 #   cmd/updater/main.go: 4 hits
 # loggercheck              :  2 hits in  1 file
 #   .golangci.yml: 2 hits
-# logicaldisk              :  2 hits in  1 file
-#   .github/workflows/debug-matrix.yml: 2 hits
 # logr                     :  2 hits in  1 file
 #   .golangci.yml: 2 hits
 # longdst                  :  4 hits in  1 file
@@ -1025,13 +834,8 @@ zram                      #  2 hits in  1 file: volume/type_linux.go
 # mattn                    :  6 hits in  2 files
 #   cmd/updater/main.go: 2 hits
 #   README.md: 4 hits
-# Mattraks                 :  4 hits in  1 file
-#   .github/workflows/clean-logs.yml: 4 hits
 # maxiumum                 :  4 hits in  1 file
 #   volume/filesystem.go: 4 hits
-# Minoru                   :  6 hits in  2 files
-#   .github/linters/zizmor.yml: 2 hits
-#   .github/workflows/debug-matrix.yml: 4 hits
 # Mkdirall                 :  2 hits in  1 file
 #   README.md: 2 hits
 # mkdirtemp                : 12 hits in  4 files
@@ -1049,8 +853,7 @@ zram                      #  2 hits in  1 file: volume/type_linux.go
 #   golang/syscall/windows/zsyscall_windows.go: 4 hits
 # modcache                 :  4 hits in  1 file
 #   Makefile: 4 hits
-# modfile                  :  4 hits in  2 files
-#   .github/workflows/build.yml: 2 hits
+# modfile                  :  2 hits in  1 file
 #   Makefile: 2 hits
 # modiphlpapi              :  4 hits in  1 file
 #   golang/syscall/windows/zsyscall_windows.go: 4 hits
@@ -1069,14 +872,8 @@ zram                      #  2 hits in  1 file: volume/type_linux.go
 #   golang/syscall/windows/zsyscall_windows.go: 8 hits
 # modws                    :  8 hits in  1 file
 #   golang/syscall/windows/zsyscall_windows.go: 8 hits
-# mountdir                 : 10 hits in  1 file
-#   .github/workflows/test-plan9.yml: 10 hits
-# mountvol                 :  2 hits in  1 file
-#   .github/workflows/debug-matrix.yml: 2 hits
 # MQUEUE                   :  4 hits in  1 file
 #   volume/type_linux.go: 4 hits
-# msixbundle               :  6 hits in  1 file
-#   .github/workflows/debug-matrix.yml: 6 hits
 # musttag                  :  2 hits in  1 file
 #   .golangci.yml: 2 hits
 # mvdan                    :  4 hits in  1 file
@@ -1101,10 +898,11 @@ zram                      #  2 hits in  1 file: volume/type_linux.go
 # nestif                   :  4 hits in  2 files
 #   .golangci.yml: 2 hits
 #   dir.go: 2 hits
-# netapi                   : 12 hits in  3 files
+# netapi                   : 14 hits in  4 files
 #   golang/syscall/windows/security_windows.go: 6 hits
 #   golang/syscall/windows/syscall_windows.go: 4 hits
 #   golang/syscall/windows/zsyscall_windows.go: 2 hits
+#   stat_posix_windows.go: 2 hits
 # neterr                   : 20 hits in  3 files
 #   golang/syscall/windows/security_windows.go: 6 hits
 #   golang/syscall/windows/syscall_windows.go: 4 hits
@@ -1125,10 +923,6 @@ zram                      #  2 hits in  1 file: volume/type_linux.go
 #   .golangci.yml: 2 hits
 # nlreturn                 :  2 hits in  1 file
 #   .golangci.yml: 2 hits
-# NNTFS                    :  2 hits in  1 file
-#   .github/workflows/debug-matrix.yml: 2 hits
-# noaudio                  :  2 hits in  1 file
-#   .github/workflows/test-android.yml: 2 hits
 # nobrowse                 :  2 hits in  1 file
 #   main_darwin_test.go: 2 hits
 # nocheckptr               :  8 hits in  1 file
@@ -1142,7 +936,7 @@ zram                      #  2 hits in  1 file: volume/type_linux.go
 #   .golangci.yml: 4 hits
 # nolang                   :  2 hits in  1 file
 #   stat.go: 2 hits
-# nolint                   : 184 hits in 37 files
+# nolint                   : 184 hits in 39 files
 #   .golangci.yml: 2 hits
 #   buildbits32.go: 2 hits
 #   buildbits64.go: 2 hits
@@ -1154,7 +948,7 @@ zram                      #  2 hits in  1 file: volume/type_linux.go
 #   cpubits_windows.go: 4 hits
 #   debug/debug_windows.go: 2 hits
 #   dir.go: 6 hits
-#   errors.go: 8 hits
+#   errors.go: 6 hits
 #   file_debug.go: 2 hits
 #   file_debug_windows.go: 8 hits
 #   file_windows.go: 10 hits
@@ -1162,6 +956,7 @@ zram                      #  2 hits in  1 file: volume/type_linux.go
 #   golang/golang_unix.go: 2 hits
 #   golang/golang_windows.go: 2 hits
 #   golang/shim_windows.go: 10 hits
+#   main_darwin_test.go: 2 hits
 #   main_linux_test.go: 2 hits
 #   nice_windows.go: 4 hits
 #   robustio/robustio_flaky.go: 2 hits
@@ -1169,20 +964,23 @@ zram                      #  2 hits in  1 file: volume/type_linux.go
 #   stat_acls_windows.go: 10 hits
 #   stat_darwin.go: 6 hits
 #   stat_linux.go: 6 hits
-#   stat_posix_windows.go: 10 hits
+#   stat_unix.go: 2 hits
 #   stat_unix_stat.go: 6 hits
 #   stat_unix_times.go: 4 hits
 #   stat_wasip1.go: 4 hits
 #   stat_windows.go: 8 hits
+#   umask_unix.go: 8 hits
 #   umask_windows.go: 2 hits
 #   util_test.go: 2 hits
 #   volume/filesystem.go: 10 hits
 #   volume/type_linux.go: 4 hits
 #   volume/volume_windows.go: 4 hits
 #   writereader.go: 2 hits
-# nolintlint               : 14 hits in  4 files
+# nolintlint               : 20 hits in  6 files
 #   .golangci.yml: 4 hits
+#   errors.go: 4 hits
 #   file_debug.go: 2 hits
+#   stat_unix.go: 2 hits
 #   stat_unix_stat.go: 4 hits
 #   stat_wasip1.go: 4 hits
 # NONALERT                 :  2 hits in  1 file
@@ -1214,8 +1012,6 @@ zram                      #  2 hits in  1 file: volume/type_linux.go
 # nwchar                   :  6 hits in  2 files
 #   golang/syscall/windows/syscall_windows.go: 2 hits
 #   golang/syscall/windows/zsyscall_windows.go: 4 hits
-# OEXFAT                   :  2 hits in  1 file
-#   .github/workflows/debug-matrix.yml: 2 hits
 # oldpath                  : 16 hits in  4 files
 #   golang/syscall/windows/syscall_windows.go: 4 hits
 #   robustio/robustio.go: 4 hits
@@ -1258,21 +1054,22 @@ zram                      #  2 hits in  1 file: volume/type_linux.go
 #   .golangci.yml: 2 hits
 # permtest                 :  2 hits in  1 file
 #   cmd/hasperms/main.go: 2 hits
-# PFAT                     :  2 hits in  1 file
-#   .github/workflows/debug-matrix.yml: 2 hits
 # PIPEFS                   :  4 hits in  1 file
 #   volume/type_linux.go: 4 hits
 # Pipefs                   :  2 hits in  1 file
 #   volume/type_linux.go: 2 hits
 # pipefs                   :  2 hits in  1 file
 #   volume/type_linux.go: 2 hits
-# pkgs                     :  2 hits in  1 file
-#   .github/workflows/debug-matrix.yml: 2 hits
-# POSIXID                  : 24 hits in  4 files
+# POSIXID                  : 36 hits in  5 files
 #   export_windows_test.go: 4 hits
 #   getuid_windows.go: 4 hits
-#   stat_posix_windows.go: 6 hits
-#   stat_posix_windows_test.go: 10 hits
+#   sid_mapping_windows_test.go: 10 hits
+#   stat_posix_windows.go: 10 hits
+#   stat_posix_windows_test.go: 8 hits
+# POSIXSID                 :  8 hits in  1 file
+#   stat_posix_windows.go: 8 hits
+# POSIXUID                 :  2 hits in  1 file
+#   sid_mapping_windows_test.go: 2 hits
 # predeclared              :  4 hits in  1 file
 #   .golangci.yml: 4 hits
 # prevstate                : 10 hits in  2 files
@@ -1293,16 +1090,8 @@ zram                      #  2 hits in  1 file: volume/type_linux.go
 #   volume/type_linux.go: 2 hits
 # PSTOREFS                 :  2 hits in  1 file
 #   volume/type_linux.go: 2 hits
-# pullrequest              : 10 hits in  1 file
-#   .github/workflows/clean-logs.yml: 10 hits
 # purego                   :  2 hits in  1 file
 #   README.md: 2 hits
-# pylints                  :  2 hits in  1 file
-#   .github/linters/.pylintrc: 2 hits
-# pyversion                :  4 hits in  1 file
-#   .github/workflows/debug-matrix.yml: 4 hits
-# QFAT                     :  2 hits in  1 file
-#   .github/workflows/debug-matrix.yml: 2 hits
 # RAMDISK                  :  4 hits in  2 files
 #   debug/consts/consts.go: 2 hits
 #   volume/type_windows.go: 2 hits
@@ -1314,10 +1103,6 @@ zram                      #  2 hits in  1 file: volume/type_linux.go
 #   volume/type_linux.go: 2 hits
 # ramfs                    :  2 hits in  1 file
 #   volume/type_linux.go: 2 hits
-# rcfile                   :  2 hits in  1 file
-#   .github/linters/.pylintrc: 2 hits
-# reactivecircus           :  2 hits in  1 file
-#   .github/workflows/test-android.yml: 2 hits
 # READMODE                 :  4 hits in  1 file
 #   golang/syscall/windows/syscall_windows.go: 4 hits
 # recvcheck                :  2 hits in  1 file
@@ -1327,14 +1112,9 @@ zram                      #  2 hits in  1 file: volume/type_linux.go
 # regerrno                 : 20 hits in  2 files
 #   golang/syscall/windows/registry/syscall.go: 10 hits
 #   golang/syscall/windows/registry/zsyscall_windows.go: 10 hits
-# regextype                :  2 hits in  1 file
-#   .github/workflows/debug-matrix.yml: 2 hits
-# reiserfs                 : 10 hits in  3 files
-#   .github/workflows/build-root.yml: 2 hits
+# reiserfs                 :  8 hits in  2 files
 #   main_linux_test.go: 6 hits
 #   volume/filesystem.go: 2 hits
-# reiserfsprogs            :  2 hits in  1 file
-#   .github/workflows/build-root.yml: 2 hits
 # removeall                :  2 hits in  1 file
 #   golang/golang_windows.go: 2 hits
 # Renice                   : 42 hits in  8 files
@@ -1354,8 +1134,6 @@ zram                      #  2 hits in  1 file: volume/type_linux.go
 #   golang/syscall/windows/zsyscall_windows.go: 4 hits
 # rowserrcheck             :  2 hits in  1 file
 #   .golangci.yml: 2 hits
-# RREFS                    :  2 hits in  1 file
-#   .github/workflows/debug-matrix.yml: 2 hits
 # rumpelstilzchen          :  2 hits in  1 file
 #   dir_test.go: 2 hits
 # rwxr                     :  2 hits in  1 file
@@ -1373,15 +1151,10 @@ zram                      #  2 hits in  1 file: volume/type_linux.go
 #   writereader_test.go: 2 hits
 # Sddl                     :  2 hits in  1 file
 #   README.md: 2 hits
-# sdkmanager               :  6 hits in  1 file
-#   .github/workflows/build-android.yml: 6 hits
 # SECURITYFS               :  2 hits in  1 file
 #   volume/type_linux.go: 2 hits
 # securityfs               :  2 hits in  1 file
 #   volume/type_linux.go: 2 hits
-# Sekine                   :  6 hits in  2 files
-#   .github/linters/zizmor.yml: 2 hits
-#   .github/workflows/debug-matrix.yml: 4 hits
 # Sendq                    :  2 hits in  1 file
 #   fstat_freebsd.go: 2 hits
 # sergi                    :  2 hits in  1 file
@@ -1397,10 +1170,6 @@ zram                      #  2 hits in  1 file: volume/type_linux.go
 #   volume/mount_unix.go: 2 hits
 #   volume/type_linux.go: 2 hits
 #   volume/volume_unix.go: 2 hits
-# showmanual               :  2 hits in  1 file
-#   .github/workflows/debug-matrix.yml: 2 hits
-# simctl                   : 10 hits in  1 file
-#   .github/workflows/test-ios.yml: 10 hits
 # sloglint                 :  2 hits in  1 file
 #   .golangci.yml: 2 hits
 # SNAPMODULE               :  4 hits in  1 file
@@ -1423,9 +1192,6 @@ zram                      #  2 hits in  1 file: volume/type_linux.go
 #   volume/type_linux.go: 2 hits
 # STATFIXLEN               :  2 hits in  1 file
 #   rename_plan9.go: 2 hits
-# stefanzweifel            :  4 hits in  2 files
-#   .github/workflows/mega-linter.yml: 2 hits
-#   .github/workflows/toc.yml: 2 hits
 # stretchr                 :  2 hits in  1 file
 #   .golangci.yml: 2 hits
 # Structsize               :  4 hits in  1 file
@@ -1437,8 +1203,6 @@ zram                      #  2 hits in  1 file: volume/type_linux.go
 #   stat_posix_windows_test.go: 6 hits
 # Surw                     :  2 hits in  1 file
 #   format_test.go: 2 hits
-# swiftshader              :  2 hits in  1 file
-#   .github/workflows/test-android.yml: 2 hits
 # Symln                    :  2 hits in  1 file
 #   README.md: 2 hits
 # SYSFS                    :  2 hits in  1 file
@@ -1483,9 +1247,6 @@ zram                      #  2 hits in  1 file: volume/type_linux.go
 #   golang/syscall/windows/syscall_windows.go: 2 hits
 # Tokenuser                :  2 hits in  1 file
 #   file_windows.go: 2 hits
-# toolchaintrace           :  4 hits in  2 files
-#   .github/workflows/test-tinygo.yml: 2 hits
-#   .github/workflows/test-wasi.yml: 2 hits
 # Toolhelp                 :  2 hits in  1 file
 #   golang/syscall/windows/syscall_windows.go: 2 hits
 # tparallel                :  2 hits in  1 file
@@ -1496,16 +1257,8 @@ zram                      #  2 hits in  1 file: volume/type_linux.go
 #   volume/type_linux.go: 2 hits
 # tracefs                  :  2 hits in  1 file
 #   volume/type_linux.go: 2 hits
-# TSQLLINT                 :  2 hits in  1 file
-#   .github/mega-linter-shared.yml: 2 hits
 # tzres                    :  4 hits in  1 file
 #   golang/syscall/windows/registry/value.go: 4 hits
-# udevadm                  :  4 hits in  1 file
-#   .github/workflows/test-android.yml: 4 hits
-# UDID                     :  8 hits in  1 file
-#   .github/workflows/test-ios.yml: 8 hits
-# udid                     :  2 hits in  1 file
-#   .github/workflows/test-ios.yml: 2 hits
 # unconvert                : 26 hits in  6 files
 #   .golangci.yml: 2 hits
 #   stat_darwin.go: 6 hits
@@ -1531,13 +1284,6 @@ zram                      #  2 hits in  1 file: volume/type_linux.go
 #   golang/syscall/windows/security_windows.go: 2 hits
 #   golang/syscall/windows/syscall_windows.go: 4 hits
 #   golang/syscall/windows/zsyscall_windows.go: 2 hits
-# usesh                    : 12 hits in  6 files
-#   .github/workflows/test-dragonflybsd.yml: 2 hits
-#   .github/workflows/test-freebsd.yml: 2 hits
-#   .github/workflows/test-illumos.yml: 2 hits
-#   .github/workflows/test-netbsd.yml: 2 hits
-#   .github/workflows/test-openbsd.yml: 2 hits
-#   .github/workflows/test-solaris.yml: 2 hits
 # usestdlibvars            :  2 hits in  1 file
 #   .golangci.yml: 2 hits
 # usetesting               :  2 hits in  1 file
@@ -1555,20 +1301,12 @@ zram                      #  2 hits in  1 file: volume/type_linux.go
 #   volume/filesystem.go: 2 hits
 # VFAT                     :  2 hits in  1 file
 #   volume/filesystem.go: 2 hits
-# vhdfile                  : 20 hits in  2 files
-#   .github/scripts/create-vhdx.ps1: 10 hits
+# vhdfile                  : 10 hits in  1 file
 #   create-vhdx.ps1: 10 hits
 # vhds                     : 10 hits in  1 file
 #   remove-vhdx.ps1: 10 hits
 # Virtuozzo                :  2 hits in  1 file
 #   volume/type_linux.go: 2 hits
-# vmactions                : 12 hits in  6 files
-#   .github/workflows/test-dragonflybsd.yml: 2 hits
-#   .github/workflows/test-freebsd.yml: 2 hits
-#   .github/workflows/test-illumos.yml: 2 hits
-#   .github/workflows/test-netbsd.yml: 2 hits
-#   .github/workflows/test-openbsd.yml: 2 hits
-#   .github/workflows/test-solaris.yml: 2 hits
 # VMHGFS                   :  2 hits in  1 file
 #   volume/type_linux.go: 2 hits
 # volname                  : 10 hits in  1 file
@@ -1577,20 +1315,13 @@ zram                      #  2 hits in  1 file: volume/type_linux.go
 #   volume/type_linux.go: 2 hits
 # Wasitime                 :  2 hits in  1 file
 #   CHANGELOG.md: 2 hits
-# WASMTIME                 :  4 hits in  1 file
-#   .github/workflows/test-wasi.yml: 4 hits
-# wasmtime                 :  6 hits in  2 files
-#   .github/workflows/test-wasi.yml: 2 hits
+# wasmtime                 :  4 hits in  1 file
 #   CHANGELOG.md: 4 hits
 # wastedassign             :  2 hits in  1 file
 #   .golangci.yml: 2 hits
 # WDAC                     :  6 hits in  2 files
 #   debug/debug_windows.go: 4 hits
 #   file_debug_windows.go: 2 hits
-# wekyb                    :  2 hits in  1 file
-#   .github/workflows/debug-matrix.yml: 2 hits
-# winget                   : 10 hits in  1 file
-#   .github/workflows/debug-matrix.yml: 10 hits
 # wrapcheck                :  8 hits in  1 file
 #   .golangci.yml: 8 hits
 # WSAEINVAL                :  2 hits in  1 file
@@ -1607,16 +1338,8 @@ zram                      #  2 hits in  1 file: volume/type_linux.go
 #   golang/syscall/windows/syscall_windows.go: 6 hits
 # WSLIs                    :  2 hits in  1 file
 #   wsl_test.go: 2 hits
-# xcrun                    : 10 hits in  1 file
-#   .github/workflows/test-ios.yml: 10 hits
 # XENFS                    :  2 hits in  1 file
 #   volume/type_linux.go: 2 hits
-# xfsprogs                 :  2 hits in  1 file
-#   .github/workflows/build-root.yml: 2 hits
-# xlarge                   : 16 hits in  3 files
-#   .github/workflows/build-matrix.yml: 6 hits
-#   .github/workflows/build.yml: 2 hits
-#   .github/workflows/debug-matrix.yml: 8 hits
 # zerolog                  :  2 hits in  1 file
 #   .golangci.yml: 2 hits
 # zerologlint              :  2 hits in  1 file
