@@ -9,8 +9,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ### Added
 
-- Add `Chtimes(name, atime, mtime, opts...)` with `WithBTime` and `WithCTime` for filesystems that support setting those timestamps.
-- Add `FileTimes`, `FileTimesFrom`, and `SetFileTimes` to copy and update timestamps by name.
+- Add `Chtimes(name, atime, mtime, opts...)` with `WithBTime()` and `WithCTime()` for filesystems that support setting those timestamps.
+- Add `FileTimes()`, `FileTimesFrom()`, and `SetFileTimes()` to copy and update timestamps by name.
 - Add `SupportsBTimeSetting()` and `SupportsCTimeSetting()` to report platform support for setting birth and metadata change times.
 - Add `COMPAT_USER_MAPPING` variable to map SIDs to UIDs/GIDs via NTFS-3G-style mapping file
 
@@ -20,8 +20,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 - Restore `FileInfo.MTime()` as an alias for `ModTime()`. External implementations must add `MTime() time.Time`. **BREAKING CHANGE**
 - Change Windows UID/GID mapping to align more with Cygwin.
-- Deprecate `BuildBits()`. Use `strconv.IntSize` instead.
-- Deprecate `CPUBits()`.
+- Deprecate `BuildBits()`. It will be removed in a future release. Use `strconv.IntSize` instead.
+- Deprecate `CPUBits()`. It will be removed in a future release.
 
 ## [v0.5.8](https://github.com/rasa/compat/compare/v0.5.7...v0.5.8)
 
