@@ -38,10 +38,10 @@ const (
 type FileInfo interface { //nolang:interfacebloat
 	fs.FileInfo
 
-	ATime() time.Time // last accessed time, or 0 if unsupported
-	BTime() time.Time // created (birthed) time, or 0 if unsupported
-	CTime() time.Time // status/metadata changed time, or 0 if unsupported
-	// MTime() time.Time    // last modified time (alias)
+	ATime() time.Time    // last accessed time, or 0 if unsupported
+	BTime() time.Time    // created (birthed) time, or 0 if unsupported
+	CTime() time.Time    // status/metadata changed time, or 0 if unsupported
+	MTime() time.Time    // alias for ModTime()
 	Links() uint         // number of hard links, or 0 if unsupported
 	UID() int            // user ID, or -1 if an error or unsupported
 	GID() int            // group ID, or -1 if an error or unsupported
@@ -61,6 +61,7 @@ func (fs *fileStat) IsDir() bool        { return fs.mode.IsDir() }
 func (fs *fileStat) Sys() any           { return &fs.sys }
 
 func (fs *fileStat) ATime() time.Time    { return fs.atime }
+func (fs *fileStat) MTime() time.Time    { return fs.ModTime() }
 func (fs *fileStat) Links() uint         { return fs.links }
 func (fs *fileStat) PartitionID() uint64 { return fs.partID }
 func (fs *fileStat) FileID() uint64      { return fs.fileID }

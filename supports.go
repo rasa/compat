@@ -20,9 +20,21 @@ func SupportsBTime() bool {
 	return supportsBTime
 }
 
+// SupportsBTimeSetting reports whether this build of Chtimes can set birth
+// times on some filesystems. See Chtimes for platform-specific restrictions.
+func SupportsBTimeSetting() bool {
+	return supportsBTimeSetting
+}
+
 // SupportsCTime returns true if FileInfo's CTime() function is supported by the OS.
 func SupportsCTime() bool {
 	return supportsCTime
+}
+
+// SupportsCTimeSetting reports whether this build of Chtimes can explicitly
+// set metadata change times. Individual filesystems may lack support.
+func SupportsCTimeSetting() bool {
+	return supportsCTimeSetting
 }
 
 // SupportsFstat returns true if the Fstat() function is supported by the OS.

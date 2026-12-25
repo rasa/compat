@@ -8,6 +8,11 @@ formatters:
     - goimports
     - golines
   settings:
+    gci:
+      sections:
+        - standard
+        - default
+        - prefix(github.com/rasa/compat)
     goimports:
       local-prefixes:
         - github.com/rasa/compat

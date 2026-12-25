@@ -42,6 +42,7 @@ Solaris, illumos, JavaScript/WebAssembly, WASI and TinyGo. Newly introduced Go t
 * [Core API](#core-api)
 * [Metadata and identity](#metadata-and-identity)
 * [File operations](#file-operations)
+* [Set file timestamps](#set-file-timestamps)
 * [Behavior and limitations](#behavior-and-limitations)
 * [Platform support](#platform-support)
 * [Extended file metadata](#extended-file-metadata)
@@ -131,7 +132,7 @@ func main() {
  fmt.Printf("Name:     %s\n", info.Name())
  fmt.Printf("Size:     %d bytes\n", info.Size())
  fmt.Printf("Mode:     0o%o (%v)\n", info.Mode(), info.Mode())
- fmt.Printf("Modified: %s\n", info.ModTime())
+ fmt.Printf("Modified: %s\n", info.MTime())
  fmt.Printf("Accessed: %s\n", info.ATime())
 
  if compat.SupportsBTime() {
@@ -259,7 +260,9 @@ func main() {
 | `SupportsATime` | Reports operating-system support for reading the last access time |
 | `SupportsATimeSetting` | Reports support for setting the last access time |
 | `SupportsBTime` | Reports operating-system support for reading the birth time |
+| `SupportsBTimeSetting` | Reports platform support for setting the birth time |
 | `SupportsCTime` | Reports operating-system support for reading the last metadata-change time |
+| `SupportsCTimeSetting` | Reports platform support for explicitly setting the metadata change time |
 | `SupportsFstat` | Reports operating-system support for `Fstat` |
 | `SupportsLinks` | Reports operating-system support for hard-link counts |
 | `SupportsSymlinks` | Reports operating-system support for symbolic links |
@@ -272,6 +275,7 @@ The package includes cross-platform variants of common file operations,
 including:
 
 - `Chmod` and `Fchmod`
+- [`Chtimes` and `SetFileTimes`](#set-file-timestamps)
 - `Create`, `CreateTemp`
 - `Link` and `Symlink`
 - `Mkdir`, `Mkdirall` and `MkdirTemp`
@@ -289,6 +293,8 @@ Several operations accept functional options:
 | Option                | Purpose                                                          | Used by                                                                             |
 |-----------------------|------------------------------------------------------------------|-------------------------------------------------------------------------------------|
 | `WithAtomicity`       | Requests atomic file creation or replacement (other than Plan 9) | `WriteFile`, `WriteReader`                                                          |
+| `WithBTime` | Sets creation time where supported | `Chtimes` |
+| `WithCTime` | Sets metadata change time (Windows) | `Chtimes` |
 | `WithDefaultFileMode` | Changes the default mode used when no explicit mode is supplied  | `Create`, `CreateTemp`, `Open`, `OpenFile`, `WriteFile`, `WriteReader`              |
 | `WithDeleteOnClose`   | Deletes file when closed                                         | `Create`, `CreateTemp`, `Open`, `OpenFile`                                          |
 | `WithFileMode`        | Sets the requested file mode                                     | `Create`, `CreateTemp`, `MkdirTemp`, `Open`, `OpenFile`, `WriteFile`, `WriteReader` |
@@ -301,8 +307,59 @@ Several operations accept functional options:
 | `WithSetSymlinkOwner` | Requests ownership adjustment for symbolic links  (Windows only) | `Symlink` |
 | `WithSkipACLs` | Skips setting ACLs (Windows only) | `Chmod`, `Fchmod` |
 
-An option may apply only to the operations documented for it. Options that
-control OS-specific behavior are ignored on other operating systems.
+Options apply to the operations listed above. Most platform-specific options
+are ignored elsewhere. `Chtimes` reports unsupported timestamp requests.
+
+### Set file timestamps
+
+`Chtimes` takes access time first and modification time second, like
+`os.Chtimes`. Pass a zero `time.Time{}` to skip a field. The filesystem
+may still update the metadata change time automatically.
+
+```go
+err := compat.Chtimes(name, atime, mtime,
+    compat.WithBTime(btime),
+    compat.WithCTime(ctime),
+)
+```
+
+Use `SetFileTimes` to specify any subset of timestamps by name. It ignores
+global options. For example, to update only the modification time, use
+`compat.SetFileTimes(name, compat.FileTimes{MTime: mtime})`.
+
+`FileTimesFrom` copies all four timestamps from a `compat.FileInfo`.
+`MTime()` is an alias for `ModTime()`. Clear any fields you want to skip.
+
+```go
+func restoreTimes(name string, info compat.FileInfo) error {
+    times := compat.FileTimesFrom(info)
+    if !compat.SupportsBTimeSetting() {
+        times.BTime = time.Time{}
+    }
+    if !compat.SupportsCTimeSetting() {
+        times.CTime = time.Time{}
+    }
+    return compat.SetFileTimes(name, times)
+}
+```
+
+`SupportsBTime()` and `SupportsCTime()` describe reading timestamps.
+The corresponding `Setting` functions describe what this build can set.
+They do not probe the destination filesystem.
+
+| Platform | `BTime` / `WithBTime` | `CTime` / `WithCTime` |
+|---|---|---|
+| Windows | Yes | Yes |
+| macOS and iOS | Yes | No |
+| Linux and Android | CIFS and NTFS-3G mounts with a creation-time attribute and access to `/proc/self/fd` | No |
+| FreeBSD and NetBSD | No later than either the existing birth time or the final modification time | No |
+| Solaris and illumos | Filesystems with a writable `crtime` system attribute | No |
+| Other targets | No | No |
+
+TinyGo builds on Unix lack both optional setters. Check
+`errors.Is(err, errors.ErrUnsupported)` for unsupported requests. Unix
+updates may require multiple writes, so an error can leave some timestamps
+changed.
 
 ## Behavior and limitations
 
